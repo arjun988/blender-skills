@@ -1,6 +1,6 @@
 # Blender Skills Guide
 
-Decision trees and workflow combinations for the Blender Skills Pack (**94 skills**).
+Decision trees and workflow combinations for the Blender Skills Pack (**95 skills**).
 
 ## Start Here
 
@@ -25,6 +25,7 @@ For any Blender asset task, **blender-director** analyzes the request and routes
 - **character-artist** — Human anatomy, clothing, facial topology
 - **creature-artist** — Monsters, fantasy, organic design
 - **character-archetypes** — Races/roles (elf, mecha, knight, vampire, …)
+- **meshy-3d** — Meshy text/image-to-3D, multi-image generation, retexture, and GLB import
 
 ### Production Workflow
 - **sculpting** · **retopology** · **uv-workflow** · **materials** · **texture-workflow**
@@ -85,6 +86,7 @@ Human character → character-artist (+ hair-groom / cloth-sim / character-arche
 Creature/monster → creature-artist
 Archviz space → archviz
 Procedural system → geometry-nodes + procedural-modeling
+Generate or retexture an asset with Meshy → meshy-3d → asset-optimization
 FX / destruction → vfx-fx / physics-sim
 Large scene layout → scene-assembly + set-dressing
 ```

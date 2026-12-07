@@ -1,5 +1,5 @@
 export const SITE_VERSION = '1.3.0'
-export const SKILL_COUNT = 94
+export const SKILL_COUNT = 95
 export const REF_COUNT = 175
 
 export const platforms = [
@@ -65,6 +65,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'character-artist', desc: 'Human anatomy, facial topology, clothing base meshes, and animation-ready characters.', tags: ['character', 'anatomy', 'facial'] },
       { name: 'creature-artist', desc: 'Monsters, fantasy creatures, aliens, and organic design with believable anatomy.', tags: ['creature', 'organic', 'fantasy'] },
       { name: 'character-archetypes', desc: 'Race/role kits — elf, dwarf, orc, vampire, mecha, knight, assassin, and more — with silhouette rules.', tags: ['archetypes', 'races', 'roles'] },
+      { name: 'meshy-3d', desc: 'Generate a model from text or images, or retexture an existing mesh with Meshy, then import the GLB into Blender.', tags: ['meshy', 'generation', 'glb'] },
     ],
   },
   {
