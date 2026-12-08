@@ -24,7 +24,9 @@
 ## Quick Start
 
 > **Marketplace listing is currently under review by Anthropic.**
-> Install directly from GitHub in the meantime.
+> Install directly from GitHub in the meantime, or [try Blender Technical Art Director online](https://socialistic.ai/en/skill/blender-skills-647461?utm_source=github&utm_medium=readme&utm_campaign=20261204-3d-modeling-social-skills&utm_content=hyperlink) to preview `blender-director` routing and production briefs before copying all 94 folders.
+
+[![Try Blender Technical Art Director on Socialistic](https://socialistic.ai/api/embed/blender-skills-647461?lang=en)](https://socialistic.ai/en/skill/blender-skills-647461?utm_source=github&utm_medium=readme&utm_campaign=20261204-3d-modeling-social-skills&utm_content=badge)
 
 Works with **Cursor**, **Claude Code**, **Kiro**, and **Codex** — same skill pack, Blender MCP execution.
 
