@@ -12,7 +12,7 @@
     {
       "name": "blender-skills",
       "source": "./",
-      "description": "94 specialized Blender skills: director orchestration, modeling/production/pipeline, extended art styles, horror packs, world/mood packs, gameplay genre direction, character archetypes, and visual eras. Subtype details in skill references. Built for Blender MCP.",
+      "description": "95 specialized Blender skills: director orchestration, modeling/production/pipeline, extended art styles, horror packs, world/mood packs, gameplay genre direction, character archetypes, and visual eras. Subtype details in skill references. Built for Blender MCP.",
       "version": "1.3.0",
       "author": {
         "name": "blender-skills"
