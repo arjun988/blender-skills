@@ -10,10 +10,10 @@ From your project or globally:
 
 ```bash
 /plugin marketplace add arjun988/blender-skills
-/plugin install blender-skills@arjun988
+/plugin install blender-skills@blender-skills
 ```
 
-Replace `arjun988` with your GitHub username after publishing the repo.
+Replace `arjun988` in the marketplace repository path with your GitHub username after publishing the repo.
 
 ### Claude Code (Manual)
 
