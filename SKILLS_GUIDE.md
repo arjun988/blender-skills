@@ -1,6 +1,6 @@
 # Blender Skills Guide
 
-Decision trees and workflow combinations for the Blender Skills Pack (**95 skills**).
+Decision trees and workflow combinations for the Blender Skills Pack (**96 skills**).
 
 ## Start Here
 
@@ -32,7 +32,7 @@ For any Blender asset task, **blender-director** analyzes the request and routes
 - **hair-groom** · **cloth-sim** · **lookdev**
 
 ### Technical
-- **geometry-nodes** · **lighting** · **camera-cinematography** · **rendering** · **compositing**
+- **geometry-nodes** · **lighting** · **camera-cinematography** · **rendering** · **cloud-render** · **compositing**
 - **animation** · **rigging** · **vfx-fx** · **physics-sim**
 
 ### Pipeline
