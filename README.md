@@ -4,12 +4,12 @@
 
 # Blender Skills
 
-**95 Specialized Skills for Blender Artists.**
+**96 Specialized Skills for Blender Artists.**
 **Transform Cursor, Claude Code, Kiro, and Codex into your Senior Technical Art team — not a tutorial bot.**
 
 [![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](version.json)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-95-orange.svg)](.claude/skills/)
+[![Skills](https://img.shields.io/badge/skills-96-orange.svg)](.claude/skills/)
 [![Blender MCP](https://img.shields.io/badge/Blender_MCP-integrated-blueviolet.svg)](docs/BLENDER_MCP_SETUP.md)
 [![Cursor](https://img.shields.io/badge/Cursor-skills-blue.svg)](https://cursor.com)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-black.svg)](https://docs.anthropic.com/en/docs/claude-code)
@@ -59,9 +59,9 @@ For all installation methods and first steps, see the **[Quick Start Guide](http
 
 ---
 
-## Skills (95)
+## Skills (96)
 
-95 specialized skills across modeling, production, technical, pipeline, art styles, horror packs, worlds, moods, and gameplay genre direction.
+96 specialized skills across modeling, production, technical, pipeline, art styles, horror packs, worlds, moods, and gameplay genre direction.
 
 See **[Skills Guide](SKILLS_GUIDE.md)** for the full list, subtype coverage map, decision trees, and workflow combinations.
 
@@ -102,7 +102,7 @@ Attach a photo or concept art and the agent matches it:
 | **Orchestration** | [blender-director](.claude/skills/blender-director/) |
 | **Modeling** | blender-modeler, hard-surface, prop-artist, vehicle-artist, environment-artist, vegetation-artist, character-artist, creature-artist, character-archetypes, [meshy-3d](.claude/skills/meshy-3d/) |
 | **Production** | sculpting, retopology, uv-workflow, materials, texture-workflow, hair-groom, cloth-sim, lookdev |
-| **Technical** | geometry-nodes, lighting, camera-cinematography, rendering, compositing, animation, rigging, vfx-fx, physics-sim |
+| **Technical** | geometry-nodes, lighting, camera-cinematography, rendering, [cloud-render](.claude/skills/cloud-render/), compositing, animation, rigging, vfx-fx, physics-sim |
 | **Pipeline** | procedural-modeling, scene-assembly, set-dressing, asset-optimization, lod-pipeline, collision-proxy, export-pipeline, unity-export, unreal-export, godot-export, qa-review, archviz |
 | **Core styles** | horror-style, psx-horror-style, lowpoly-style, anime-style, voxel-style, isometric-style, stylized-style, realistic-style |
 | **Extended styles** | cartoon, comic-book, manga, pixel-art, hand-painted, painterly, stop-motion-craft, chibi, noir, minimalist, vector, retro-8bit, retro-16bit, hd-2d, frutiger-aero |
@@ -170,6 +170,10 @@ blender-director → environment-artist → geometry-nodes
 
 Use `meshy-3d` to generate or retexture an asset with Meshy, then import the GLB into Blender. Set `MESHY_API_KEY` in the environment first; generation uses Meshy API credits.
 
+### Cloud Render
+
+Use `cloud-render` when the final render or animation is too slow on the local machine (no NVIDIA GPU, a Mac, a laptop): it sends a saved copy of the scene to JANCTION Render's cloud GPUs through its remote MCP server, shows the estimate before any paid render, and checks the returned frames.
+
 ### Reference Image Match
 ```
 blender-director → reference-image-match.md
@@ -196,13 +200,13 @@ Every skill in this pack:
 
 ```
 .claude-plugin/           # Claude Code plugin manifest
-.claude/skills/           # 95 skills + 175+ reference files
+.claude/skills/           # 96 skills + 175+ reference files
   ├── blender-director/
   ├── hard-surface/
   ├── prop-artist/
   ├── genre-shooter/
   ├── sci-fi-punk-worlds/
-  ├── ... (90 more skills)
+  ├── ... (91 more skills)
   └── references/         # Asset pipeline, naming, MCP tools, checklists
 .cursor/skills/           # Synced mirror for Cursor
 .cursor/mcp.json          # Blender MCP config (Cursor)
@@ -268,7 +272,7 @@ MIT License — See [LICENSE](LICENSE) for details.
 
 <div align="center">
 
-**Built for Cursor, Claude Code, Kiro & Codex** | **Blender MCP** | **95 Skills** | **175+ Reference Files**
+**Built for Cursor, Claude Code, Kiro & Codex** | **Blender MCP** | **96 Skills** | **175+ Reference Files**
 
 Inspired by [jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills)
 

@@ -9,11 +9,11 @@ const inter = Inter({ subsets: ['latin'] })
 export const metadata: Metadata = {
   title: 'Blender Skills',
   description:
-    '95 specialized Blender skills for Cursor, Claude Code, Kiro, and Codex. MCP-first technical art pipelines — modeling, genre/style packs, VFX, and engine export.',
+    '96 specialized Blender skills for Cursor, Claude Code, Kiro, and Codex. MCP-first technical art pipelines — modeling, genre/style packs, VFX, and engine export.',
   openGraph: {
-    title: 'Blender Skills — 95 Skills for Cursor, Claude Code, Kiro & Codex',
+    title: 'Blender Skills — 96 Skills for Cursor, Claude Code, Kiro & Codex',
     description:
-      '95 specialized Blender skills with 175+ references. Production pipelines via Blender MCP.',
+      '96 specialized Blender skills with 175+ references. Production pipelines via Blender MCP.',
     images: ['/banner.png'],
   },
 }

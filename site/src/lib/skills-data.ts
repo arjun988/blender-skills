@@ -1,5 +1,5 @@
 export const SITE_VERSION = '1.3.0'
-export const SKILL_COUNT = 95
+export const SKILL_COUNT = 96
 export const REF_COUNT = 175
 
 export const platforms = [
@@ -92,6 +92,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'lighting', desc: 'Three-point, HDRI, horror lighting, volumetrics, rim lights, and mood illumination.', tags: ['hdri', 'volumetrics'] },
       { name: 'camera-cinematography', desc: 'Framing, lenses, composition, DoF, and motivated camera animation beyond basic renders.', tags: ['camera', 'lens', 'framing'] },
       { name: 'rendering', desc: 'Cycles/Eevee sampling, denoising, passes, AgX color management, and delivery.', tags: ['cycles', 'eevee'] },
+      { name: 'cloud-render', desc: 'Send the final render or animation to cloud GPUs (JANCTION Render) when the local machine has no usable GPU; estimate first, then verify the frames.', tags: ['cloud', 'gpu', 'animation'] },
       { name: 'compositing', desc: 'Beauty stacks, pass recombination, grade, glare, and delivery outputs.', tags: ['compositor', 'grade', 'passes'] },
       { name: 'animation', desc: 'Walk/run/idle, combat, mechanical motion, Graph Editor, and NLA workflows.', tags: ['locomotion', 'nla'] },
       { name: 'rigging', desc: 'Armatures, IK/FK, constraints, weight painting, mechanical and facial rigs.', tags: ['ik-fk', 'weights'] },
