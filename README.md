@@ -37,8 +37,13 @@ cp -r blender-skills/.claude/skills /path/to/your/project/.claude/skills/
 **Cursor (Windows)**
 ```powershell
 git clone https://github.com/arjun988/blender-skills.git
+New-Item -ItemType Directory -Force ".cursor\skills" | Out-Null
 Copy-Item -Recurse -Force "blender-skills\.claude\skills\*" ".cursor\skills\"
 ```
+
+For an existing project, also add the `blender` server from
+`blender-skills/.cursor/mcp.json` to your project's `.cursor/mcp.json`.
+Keep any other servers already configured there.
 
 **Kiro**
 ```bash
