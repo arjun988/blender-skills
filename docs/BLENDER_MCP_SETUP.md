@@ -71,7 +71,7 @@ If `uvx` is not found from Cursor's GUI, use the full path:
 }
 ```
 
-Find your path: `where uvx` in PowerShell.
+Find your path in PowerShell: `(Get-Command uvx).Source`.
 
 ### Claude Code CLI
 
