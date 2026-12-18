@@ -1,6 +1,6 @@
 # Blender Skills Guide
 
-Decision trees and workflow combinations for the Blender Skills Pack (**95 skills**).
+Decision trees and workflow combinations for the Blender Skills Pack (**96 skills**).
 
 ## Start Here
 
@@ -32,7 +32,7 @@ For any Blender asset task, **blender-director** analyzes the request and routes
 - **hair-groom** · **cloth-sim** · **lookdev**
 
 ### Technical
-- **geometry-nodes** · **lighting** · **camera-cinematography** · **rendering** · **compositing**
+- **geometry-nodes** · **lighting** · **camera-cinematography** · **rendering** · **blenderapi-render** · **compositing**
 - **animation** · **rigging** · **vfx-fx** · **physics-sim**
 
 ### Pipeline
@@ -111,6 +111,7 @@ Sculpt done → retopology
 Topology done → uv-workflow → materials → lookdev
 Hair / cloth → hair-groom / cloth-sim
 Look / shot → camera-cinematography → lighting → rendering → compositing
+Final render without a local GPU → rendering → blenderapi-render → qa-review
 Scene polish → set-dressing → qa-review
 Ready to ship → asset-optimization → lod-pipeline → collision-proxy
   → unity-export | unreal-export | godot-export | export-pipeline
