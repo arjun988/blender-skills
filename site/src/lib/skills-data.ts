@@ -1,4 +1,4 @@
-export const SITE_VERSION = '1.3.0'
+export const SITE_VERSION = '2.0.0'
 export const SKILL_COUNT = 95
 export const REF_COUNT = 175
 
@@ -22,6 +22,16 @@ export const platforms = [
     name: 'Codex',
     blurb: 'Use the skill pack as agent instructions/skills alongside Blender MCP for Codex workflows.',
     install: 'Mount .claude/skills (or symlink) into your Codex skills path',
+  },
+  {
+    name: 'Muse',
+    blurb: 'Copy skills into `.agents/skills/` or import Claude skills, then connect Blender MCP.',
+    install: 'cp -r blender-skills/.claude/skills/* .agents/skills/',
+  },
+  {
+    name: 'Antigravity',
+    blurb: 'Install the same SKILL.md folders into `.agents/skills/` and point MCP at Blender.',
+    install: 'cp -r blender-skills/.claude/skills/* .agents/skills/',
   },
 ] as const
 

@@ -115,8 +115,10 @@ export default function HomePage() {
             {SKILL_COUNT} specialist skills for{' '}
             <span className="text-white font-medium">Cursor</span>,{' '}
             <span className="text-white font-medium">Claude Code</span>,{' '}
-            <span className="text-white font-medium">Kiro</span>, and{' '}
-            <span className="text-white font-medium">Codex</span>.
+            <span className="text-white font-medium">Kiro</span>,{' '}
+            <span className="text-white font-medium">Codex</span>,{' '}
+            <span className="text-white font-medium">Muse</span>, and{' '}
+            <span className="text-white font-medium">Antigravity</span>.
             Every skill executes directly inside Blender via MCP — production pipelines, not tutorials.
           </p>
 
@@ -153,13 +155,13 @@ export default function HomePage() {
               <Sparkles className="h-3.5 w-3.5" /> Works with your agent
             </p>
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
-              Built for Cursor, Claude Code, Kiro &amp; Codex
+              Built for Cursor, Claude Code, Kiro, Codex, Muse &amp; Antigravity
             </h2>
             <p className="text-muted-foreground text-sm md:text-base">
               Same skill pack, same Blender MCP execution model — drop skills into the agent you already use.
             </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {platforms.map((p) => (
               <div key={p.name} className="rounded-xl border bg-card p-5 space-y-2 hover:shadow-md transition-shadow">
                 <p className="font-semibold text-lg">{p.name}</p>
@@ -201,7 +203,7 @@ export default function HomePage() {
           </h2>
           <div className="rounded-lg border border-yellow-500/40 bg-yellow-500/5 px-4 py-3 text-sm text-muted-foreground">
             <span className="font-semibold text-foreground">Marketplace under review — </span>
-            install from GitHub for Claude Code, Cursor, Kiro, and Codex.
+            install from GitHub for Claude Code, Cursor, Kiro, Codex, Muse, and Antigravity.
           </div>
           <p className="text-muted-foreground leading-relaxed">
             All {SKILL_COUNT} skills and {REF_COUNT}+ reference files drop into your agent context.
@@ -290,7 +292,7 @@ export default function HomePage() {
             {
               step: '01',
               title: 'Prompt in your agent',
-              desc: 'Use Cursor, Claude Code, Kiro, or Codex. blender-director plans the pipeline and selects genre, style, and discipline skills.',
+              desc: 'Use Cursor, Claude Code, Kiro, Codex, Muse, or Antigravity. blender-director plans the pipeline and selects genre, style, and discipline skills.',
             },
             {
               step: '02',
@@ -317,7 +319,7 @@ export default function HomePage() {
         <div className="max-w-screen-xl mx-auto px-6 py-20 text-center space-y-6">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Ready to build?</h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Install Blender Skills for Cursor, Claude Code, Kiro, or Codex and start your first production asset in minutes.
+            Install Blender Skills for Cursor, Claude Code, Kiro, Codex, Muse, or Antigravity and start your first production asset in minutes.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link

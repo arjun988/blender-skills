@@ -6,6 +6,29 @@ Format: [Semantic Versioning](https://semver.org/) — `Major.Minor.Patch`
 
 ---
 
+## [2.0.0] — 2026-12-27
+
+### Added
+- **meshy-3d** skill for Meshy text-to-3D, image-to-3D, multi-image generation, retexture, and GLB import
+- Cross-platform Blender MCP launch via `uvx` in `.mcp.json` and `.cursor/mcp.json`
+- Install docs for Muse, Antigravity, Kiro, Codex, and other Agent Skills clients
+- `scripts/validate-skills.py` schema validator and `.claude/skills` → `.cursor/skills` sync check
+- GitHub Actions workflow for skill validation
+- Issue templates, pull request template, and `SECURITY.md` for `execute_blender_code`
+
+### Changed
+- Skill count **94 → 95**
+- Version **1.3.0 → 2.0.0**
+- `blender-director` routes Meshy generate/retexture requests to `meshy-3d`
+- Claude Code plugin install command is `/plugin install blender-skills@blender-skills`
+- MCP setup docs cover Windows, macOS, and Linux
+- `ROADMAP.md` refreshed for the 2.0 line
+
+### Fixed
+- Duplicate `role` key in `blender-director` frontmatter that blocked skill loading
+
+---
+
 ## [1.3.0] — 2026-07-10
 
 ### Added
