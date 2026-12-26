@@ -76,7 +76,7 @@ metadata:
   author: https://github.com/arjun988
   version: "1.0.0"
   domain: blender
-  role: specialist
+  role: specialist   # blender-director uses: orchestrator
   triggers: keyword1, keyword2, phrase1
   related-skills: blender-director, hard-surface, materials
 ---
@@ -181,6 +181,7 @@ Before submitting:
 3. **Completeness** — does it cover the main use cases?
 4. **Schema** — does frontmatter match the required format?
 5. **Sync** — run `Copy-Item -Recurse -Force ".claude\skills\*" ".cursor\skills\"` and verify
+6. **Validator** — run `python scripts/validate-skills.py`
 
 ---
 

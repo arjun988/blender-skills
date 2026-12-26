@@ -1,6 +1,6 @@
 # Blender MCP Setup Guide
 
-Connect [BlenderMCP](https://github.com/ahujasid/blender-mcp) to Cursor or Claude Code so the Blender Skills Pack can execute operations directly in Blender.
+Connect [BlenderMCP](https://github.com/ahujasid/blender-mcp) to Cursor, Claude Code, Kiro, Codex, Muse, Antigravity, or another MCP client so the Blender Skills Pack can execute operations directly in Blender.
 
 ## Prerequisites
 
@@ -10,7 +10,9 @@ Connect [BlenderMCP](https://github.com/ahujasid/blender-mcp) to Cursor or Claud
 | Python | 3.10+ (3.11 recommended) |
 | uv package manager | Latest |
 
-### Install uv (Windows)
+### Install uv
+
+**Windows (PowerShell)**
 
 ```powershell
 powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
@@ -24,7 +26,13 @@ $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
 [Environment]::SetEnvironmentVariable("Path", "$userPath;$localBin", "User")
 ```
 
-Restart Cursor/Claude Code after installing.
+**macOS / Linux**
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Restart your agent after installing so it can see `uvx` on PATH.
 
 ## Step 1: Install Blender Addon
 
@@ -46,6 +54,25 @@ The addon listens on `localhost:9876` by default.
 
 ## Step 3: Configure MCP Client
 
+The shipped configs launch `uvx` directly. That works on Windows, macOS, and Linux after uv is installed.
+
+```json
+{
+  "mcpServers": {
+    "blender": {
+      "command": "uvx",
+      "args": ["--python", "3.11", "blender-mcp"],
+      "env": {
+        "BLENDER_HOST": "localhost",
+        "BLENDER_PORT": "9876",
+        "UV_PYTHON_PREFERENCE": "only-managed",
+        "DISABLE_TELEMETRY": "true"
+      }
+    }
+  }
+}
+```
+
 ### Cursor (this repo — already configured)
 
 This project includes `.cursor/mcp.json`. After installing uv:
@@ -55,6 +82,8 @@ This project includes `.cursor/mcp.json`. After installing uv:
 3. Ensure Blender addon shows **Connected**
 
 If `uvx` is not found from Cursor's GUI, use the full path:
+
+**Windows**
 
 ```json
 {
@@ -73,24 +102,14 @@ If `uvx` is not found from Cursor's GUI, use the full path:
 
 Find your path: `where uvx` in PowerShell.
 
-### Claude Code CLI
-
-```bash
-claude mcp add blender cmd /c uvx --python 3.11 blender-mcp
-```
-
-Or add to project `.mcp.json` (see repo root).
-
-### Claude Desktop
-
-Edit `claude_desktop_config.json`:
+**macOS / Linux**
 
 ```json
 {
   "mcpServers": {
     "blender": {
-      "command": "cmd",
-      "args": ["/c", "uvx", "--python", "3.11", "blender-mcp"],
+      "command": "/Users/YOUR_USER/.local/bin/uvx",
+      "args": ["--python", "3.11", "blender-mcp"],
       "env": {
         "BLENDER_HOST": "localhost",
         "BLENDER_PORT": "9876"
@@ -99,6 +118,24 @@ Edit `claude_desktop_config.json`:
   }
 }
 ```
+
+Find your path: `which uvx`.
+
+### Claude Code CLI
+
+```bash
+claude mcp add blender -- uvx --python 3.11 blender-mcp
+```
+
+Or add to project `.mcp.json` (see repo root).
+
+### Claude Desktop
+
+Edit `claude_desktop_config.json` and use the same `uvx` config shown above.
+
+### Muse, Antigravity, Kiro, Codex
+
+Use the same `uvx --python 3.11 blender-mcp` stdio server in that client's MCP settings. Skill install paths are in [QUICKSTART.md](../QUICKSTART.md).
 
 ## Step 4: Verify Connection
 
@@ -122,16 +159,17 @@ Expected tools include scene inspection, object creation, material assignment, v
 
 | Issue | Fix |
 |-------|-----|
-| `spawn uvx ENOENT` | Use full path to `uvx.exe` in MCP config |
+| `spawn uvx ENOENT` | Use the full path to `uvx` / `uvx.exe` in MCP config |
+| `spawn cmd ENOENT` | Replace any leftover `cmd /c` wrapper with `uvx` |
 | Connection refused | Start Blender addon; click Connect |
 | First command fails | Retry — first call sometimes times out |
-| Port conflict | Only run MCP in one client (Cursor OR Claude Desktop) |
+| Port conflict | Only run MCP in one client at a time |
 | Python version errors | Pin `--python 3.11` in args |
 | Stale cache | `uv cache clean blender-mcp && uvx --refresh blender-mcp` |
 
 ## Security Note
 
-The `execute_blender_code` tool runs arbitrary Python in Blender. **Save your `.blend` file before agent sessions.**
+The `execute_blender_code` tool runs arbitrary Python in Blender. **Save your `.blend` file before agent sessions.** See [SECURITY.md](../SECURITY.md).
 
 ## Skills Integration
 

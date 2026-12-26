@@ -35,7 +35,8 @@ export default function GettingStartedPage() {
         <h1 className="text-4xl font-bold tracking-tight">Getting Started</h1>
         <p className="text-lg text-muted-foreground">
           Install Blender Skills in <strong>Cursor</strong>, <strong>Claude Code</strong>,{' '}
-          <strong>Kiro</strong>, or <strong>Codex</strong>, then connect Blender MCP for live execution.
+          <strong>Kiro</strong>, <strong>Codex</strong>, <strong>Muse</strong>, or{' '}
+          <strong>Antigravity</strong>, then connect Blender MCP for live execution.
         </p>
       </div>
 
@@ -111,6 +112,27 @@ cp -r blender-skills/.claude/skills/* /path/to/kiro/skills/
 ln -s /path/to/blender-skills/.claude/skills /path/to/codex/skills/blender-skills
 # Or copy: cp -r blender-skills/.claude/skills/* /path/to/codex/skills/`}</CodeBlock>
         </div>
+
+        <div>
+          <h3 className="font-semibold mb-1 text-lg">6. Muse</h3>
+          <p className="text-muted-foreground text-sm mb-2">
+            Muse Code loads skills from <code>.agents/skills/</code>, <code>.claude/skills/</code>, and{' '}
+            <code>.codex/skills/</code>. Copy the pack or import Claude skills, then trust the workspace.
+          </p>
+          <CodeBlock>{`mkdir -p .agents/skills
+cp -r blender-skills/.claude/skills/* .agents/skills/
+# or: muse skills import --from claude`}</CodeBlock>
+        </div>
+
+        <div>
+          <h3 className="font-semibold mb-1 text-lg">7. Antigravity</h3>
+          <p className="text-muted-foreground text-sm mb-2">
+            Antigravity loads workspace skills from <code>.agents/skills/&lt;skill-folder&gt;/SKILL.md</code>.
+            Global installs go in <code>~/.gemini/config/skills/</code>.
+          </p>
+          <CodeBlock>{`mkdir -p .agents/skills
+cp -r blender-skills/.claude/skills/* .agents/skills/`}</CodeBlock>
+        </div>
       </section>
 
       {/* Connect Blender MCP */}
@@ -155,8 +177,9 @@ curl -LsSf https://astral.sh/uv/install.sh | sh`}</CodeBlock>
 
           <Step n={4} title="Restart your agent client">
             <p className="text-sm text-muted-foreground mb-2">
-              This repo ships MCP config for Cursor and Claude Code. Kiro and Codex should point at the
-              same BlenderMCP server once skills are installed.
+              This repo ships MCP config for Cursor and Claude Code. Kiro, Codex, Muse, and Antigravity
+              should point at the same BlenderMCP server once skills are installed. Both configs launch{' '}
+              <code>uvx</code> on Windows, macOS, and Linux.
             </p>
             <div className="overflow-x-auto rounded-lg border">
               <table className="w-full text-sm">
@@ -182,6 +205,14 @@ curl -LsSf https://astral.sh/uv/install.sh | sh`}</CodeBlock>
                   <tr className="border-t">
                     <td className="px-4 py-2 font-mono text-xs">Codex skills path + Blender MCP</td>
                     <td className="px-4 py-2 text-muted-foreground">Codex</td>
+                  </tr>
+                  <tr className="border-t">
+                    <td className="px-4 py-2 font-mono text-xs">.agents/skills/ + Blender MCP</td>
+                    <td className="px-4 py-2 text-muted-foreground">Muse</td>
+                  </tr>
+                  <tr className="border-t">
+                    <td className="px-4 py-2 font-mono text-xs">.agents/skills/ + Blender MCP</td>
+                    <td className="px-4 py-2 text-muted-foreground">Antigravity</td>
                   </tr>
                 </tbody>
               </table>
@@ -254,7 +285,8 @@ curl -LsSf https://astral.sh/uv/install.sh | sh`}</CodeBlock>
             <p className="font-semibold text-sm">Skills not activating</p>
             <p className="text-sm text-muted-foreground mt-1">
               Ensure skills are in the correct path for your client (Cursor <code>.cursor/skills/</code>,
-              Claude Code <code>.claude/skills/</code>, or your Kiro/Codex skills directory). Restart after copying.
+              Claude Code <code>.claude/skills/</code>, Muse/Antigravity <code>.agents/skills/</code>, or
+              your Kiro/Codex skills directory). Restart after copying.
             </p>
           </div>
           <div>

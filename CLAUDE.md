@@ -1,6 +1,6 @@
 # Blender Skills Project
 
-Blender Skills Pack for Cursor and Claude Code with Blender MCP integration.
+Blender Skills Pack for Cursor, Claude Code, Kiro, Codex, Muse, and Antigravity with Blender MCP integration.
 
 ## Project Structure
 

@@ -1,6 +1,6 @@
 # Quick Start
 
-Get the Blender Skills Pack running in Cursor or Claude Code with Blender MCP.
+Get the Blender Skills Pack running with Blender MCP.
 
 ## 1. Install Skills
 
@@ -10,29 +10,82 @@ From your project or globally:
 
 ```bash
 /plugin marketplace add arjun988/blender-skills
-/plugin install blender-skills@arjun988
+/plugin install blender-skills@blender-skills
 ```
-
-Replace `arjun988` with your GitHub username after publishing the repo.
 
 ### Claude Code (Manual)
 
 Skills are at `.claude/skills/`. Copy to your project:
 
 ```bash
-cp -r .claude/skills /path/to/your/project/.claude/skills/
+cp -r blender-skills/.claude/skills /path/to/your/project/.claude/skills/
 ```
 
 ### Cursor
 
-Copy skills to Cursor's project skills folder:
+Copy skills to Cursor's project skills folder.
+
+**Windows**
 
 ```powershell
-# From repo root (Windows)
-Copy-Item -Recurse -Force ".claude\skills\*" ".cursor\skills\"
+git clone https://github.com/arjun988/blender-skills.git
+Copy-Item -Recurse -Force "blender-skills\.claude\skills\*" ".cursor\skills\"
+```
+
+**macOS / Linux**
+
+```bash
+git clone https://github.com/arjun988/blender-skills.git
+mkdir -p .cursor/skills
+cp -r blender-skills/.claude/skills/* .cursor/skills/
 ```
 
 Or symlink if you prefer a single source of truth.
+
+### Kiro
+
+```bash
+# Copy skill folders into your Kiro skills directory, then restart Kiro
+cp -r blender-skills/.claude/skills/* /path/to/kiro/skills/
+```
+
+### Codex
+
+```bash
+# Mount or copy skills into your Codex skills path
+cp -r blender-skills/.claude/skills/* /path/to/codex/skills/
+# or: ln -s /path/to/blender-skills/.claude/skills /path/to/codex/skills/blender-skills
+```
+
+### Muse Code
+
+Muse reads `SKILL.md` folders from `.agents/skills/`, `.claude/skills/`, and `.codex/skills/`.
+
+```bash
+# Project install
+mkdir -p .agents/skills
+cp -r blender-skills/.claude/skills/* .agents/skills/
+
+# Or import Claude skills into Muse
+muse skills import --from claude
+```
+
+On Windows, use the same copy into `.agents\skills\` or `%USERPROFILE%\.config\muse\skills\`. Trust the workspace when Muse asks, then restart the session.
+
+### Antigravity
+
+Antigravity loads workspace skills from `.agents/skills/<skill-folder>/SKILL.md`.
+
+```bash
+mkdir -p .agents/skills
+cp -r blender-skills/.claude/skills/* .agents/skills/
+```
+
+Global install: copy the same folders into `~/.gemini/config/skills/` (`%USERPROFILE%\.gemini\config\skills\` on Windows).
+
+### Other Agent Skills clients
+
+Any client that loads Agent Skills can use this pack. Copy each skill folder (`SKILL.md` + `references/`) into that client's skills directory, keep folder names unchanged, and connect Blender MCP.
 
 ## 2. Connect Blender MCP
 
@@ -43,7 +96,7 @@ Full guide: [docs/BLENDER_MCP_SETUP.md](docs/BLENDER_MCP_SETUP.md)
 1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/)
 2. Install BlenderMCP addon in Blender ([addon.py](https://github.com/ahujasid/blender-mcp/raw/main/addon.py))
 3. In Blender sidebar (N) → **BlenderMCP** → **Connect to Claude**
-4. Restart Cursor — this repo's `.cursor/mcp.json` is preconfigured
+4. Restart your agent — Cursor ships `.cursor/mcp.json`; Claude Code uses `.mcp.json`. Both launch `uvx` on Windows, macOS, and Linux.
 
 ## 3. First Prompt
 
@@ -68,6 +121,7 @@ The agent should:
 | Modular environment | environment-artist + geometry-nodes |
 | Character | character-artist → retopology → rigging |
 | Horror scene | horror-style + lighting + lowpoly-style |
+| Meshy generate / retexture | meshy-3d → asset-optimization |
 | Export to engine | asset-optimization → export-pipeline |
 
 Full decision trees: [SKILLS_GUIDE.md](SKILLS_GUIDE.md)
@@ -87,10 +141,11 @@ Full decision trees: [SKILLS_GUIDE.md](SKILLS_GUIDE.md)
 | [SKILLS_GUIDE.md](SKILLS_GUIDE.md) | Skill index and workflows |
 | [CLAUDE.md](CLAUDE.md) | Project instructions for agents |
 | [docs/BLENDER_MCP_SETUP.md](docs/BLENDER_MCP_SETUP.md) | MCP connection guide |
+| [SECURITY.md](SECURITY.md) | `execute_blender_code` safety |
 
 ## Troubleshooting
 
-**Skills not activating:** Ensure skills are in `.cursor/skills/` (Cursor) or `.claude/skills/` (Claude Code).
+**Skills not activating:** Ensure skills are in the client path: `.cursor/skills/` (Cursor), `.claude/skills/` (Claude Code), `.agents/skills/` (Muse / Antigravity), or your Kiro/Codex skills directory.
 
 **MCP not connecting:** See [docs/BLENDER_MCP_SETUP.md](docs/BLENDER_MCP_SETUP.md) — usually uv PATH or Blender addon not started.
 

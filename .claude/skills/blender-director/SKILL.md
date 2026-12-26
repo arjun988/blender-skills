@@ -6,10 +6,9 @@ metadata:
   author: https://github.com/arjun988
   version: "1.0.0"
   domain: blender
-  role: specialist
   role: orchestrator
   triggers: Blender, 3D asset, game-ready, pipeline, workflow, plan, coordinate, technical artist
-  related-skills: blender-modeler, hard-surface, prop-artist, vehicle-artist, environment-artist, character-artist, asset-optimization, export-pipeline, qa-review
+  related-skills: blender-modeler, hard-surface, prop-artist, vehicle-artist, environment-artist, character-artist, meshy-3d, asset-optimization, export-pipeline, qa-review
 ---
 
 # Blender Director
@@ -65,6 +64,7 @@ Before any work, determine:
 | Request Signal | Primary Skill | Supporting Skills |
 |----------------|---------------|-------------------|
 | Sci-fi, weapons, machinery, industrial HS | hard-surface | blender-modeler, materials, asset-optimization |
+| Meshy text/image-to-3D, multi-image, retexture | meshy-3d | blender-director, materials, asset-optimization, qa-review |
 | Everyday / hero props, kitbash, furniture | prop-artist | materials, uv-workflow, set-dressing, asset-optimization |
 | Cars, ships, aircraft, mechs, transit | vehicle-artist | hard-surface, lod-pipeline, collision-proxy, materials |
 | Buildings, terrain, modular kits | environment-artist | geometry-nodes, procedural-modeling, uv-workflow, scene-assembly |
@@ -252,6 +252,11 @@ blender-director → psx-horror-style → environment-artist → lowpoly-style �
 blender-director → geometry-nodes → procedural-modeling → asset-optimization
 ```
 
+### Meshy Generation
+```
+blender-director → meshy-3d → asset-optimization → qa-review
+```
+
 ### Cinematic Shot
 ```
 blender-director → [discipline] → lookdev → camera-cinematography → lighting → rendering → compositing → qa-review
@@ -333,6 +338,7 @@ Is style specified?
 └── Unspecified → Ask or infer from context
 
 What is the asset?
+├── Meshy generate / retexture → meshy-3d → asset-optimization
 ├── Vehicle / mech → vehicle-artist
 ├── Everyday / hero prop → prop-artist
 ├── Sci-fi / weapon / industrial HS → hard-surface
