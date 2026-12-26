@@ -1,40 +1,80 @@
 import Link from 'next/link'
-import { Github } from 'lucide-react'
-import { SITE_VERSION, SKILL_COUNT } from '@/lib/skills-data'
+import { SITE_VERSION } from '@/lib/skills-data'
+import { GITHUB_URL } from '@/lib/site-data'
+
+const columns = [
+  {
+    title: 'Docs',
+    links: [
+      { label: 'Introduction', href: '/docs' },
+      { label: 'Installation', href: '/docs/installation' },
+      { label: 'Blender MCP', href: '/docs/blender-mcp' },
+      { label: 'Quickstart', href: '/docs/quickstart' },
+    ],
+  },
+  {
+    title: 'Reference',
+    links: [
+      { label: 'Skill catalog', href: '/docs/skills' },
+      { label: 'Workflows', href: '/docs/workflows' },
+      { label: 'Conventions', href: '/docs/conventions' },
+      { label: 'Troubleshooting', href: '/docs/troubleshooting' },
+    ],
+  },
+  {
+    title: 'Project',
+    links: [
+      { label: 'GitHub', href: GITHUB_URL, external: true },
+      { label: 'Changelog', href: `${GITHUB_URL}/blob/main/CHANGELOG.md`, external: true },
+      { label: 'Security', href: `${GITHUB_URL}/blob/main/SECURITY.md`, external: true },
+      { label: 'Privacy', href: '/privacy' },
+    ],
+  },
+]
 
 export function Footer() {
   return (
-    <footer className="border-t py-8">
-      <div className="max-w-screen-xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-        <div className="flex items-center gap-2 text-center md:text-left">
-          <div className="h-5 w-5 rounded bg-primary flex items-center justify-center shrink-0">
-            <span className="text-primary-foreground text-[10px] font-black">B</span>
+    <footer className="overflow-hidden border-t border-border">
+      <div className="container-page grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div className="max-w-xs space-y-4">
+          <p className="text-[15px] font-medium text-foreground">The technical art team your agent was missing.</p>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Free and open source under MIT. Community project, not affiliated with the Blender Foundation.
+          </p>
+        </div>
+        {columns.map((col) => (
+          <div key={col.title}>
+            <p className="label-mono mb-4">{col.title}</p>
+            <ul className="space-y-2.5 text-sm">
+              {col.links.map((l) => (
+                <li key={l.label}>
+                  <Link
+                    href={l.href}
+                    target={'external' in l ? '_blank' : undefined}
+                    rel={'external' in l ? 'noopener noreferrer' : undefined}
+                    className="text-foreground/70 transition-colors hover:text-foreground"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <span>
-            <strong className="text-foreground">Blender Skills</strong> — {SKILL_COUNT} skills for
-            Cursor, Claude Code, Kiro, Codex, Muse &amp; Antigravity
-          </span>
-        </div>
+        ))}
+      </div>
 
-        <div className="flex items-center gap-5">
-          <Link
-            href="https://github.com/arjun988/blender-skills"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 hover:text-foreground transition-colors"
-          >
-            <Github className="h-4 w-4" />
-            GitHub
-          </Link>
-          <Link href="/getting-started" className="hover:text-foreground transition-colors">
-            Getting Started
-          </Link>
-          <Link href="/skills" className="hover:text-foreground transition-colors">
-            Skills
-          </Link>
-        </div>
+      <div className="container-page">
+        <p
+          aria-hidden="true"
+          className="select-none whitespace-nowrap font-display text-[clamp(2rem,8.4vw,6.9rem)] leading-[0.82] tracking-[-0.04em] text-primary"
+        >
+          BLENDER SKILLS.
+        </p>
+      </div>
 
-        <p>MIT License · v{SITE_VERSION}</p>
+      <div className="container-page flex flex-col justify-between gap-2 border-t border-border py-6 font-mono text-[11px] text-muted-foreground md:flex-row">
+        <span>© 2026 arjun988 · MIT · v{SITE_VERSION}</span>
+        <span>Blender® is a registered trademark of the Blender Foundation.</span>
       </div>
     </footer>
   )

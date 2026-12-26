@@ -1,344 +1,342 @@
-import Image from 'next/image'
 import Link from 'next/link'
-import {
-  ArrowRight,
-  Blocks,
-  BookOpen,
-  Github,
-  Zap,
-  Layers,
-  Cpu,
-  Palette,
-  Box,
-  Ghost,
-  Globe2,
-  Gamepad2,
-  Sparkles,
-} from 'lucide-react'
-import { SKILL_COUNT, REF_COUNT, SITE_VERSION, platforms, skillCategories } from '@/lib/skills-data'
+import { ArrowRight, ArrowUpRight, Move3d } from 'lucide-react'
+import { SKILL_COUNT, REF_COUNT, SITE_VERSION, platforms, skillCategories, workflows } from '@/lib/skills-data'
+import { GITHUB_URL, alsoCoveredBy, press, reviewerFixes } from '@/lib/site-data'
+import { HeroCanvas } from '@/components/three/hero-canvas'
+import { NodeGraph } from '@/components/artifacts/node-graph'
+import { InstallTabs } from '@/components/install-tabs'
+import { RepoStatValue } from '@/components/repo-stats'
+import { Footer } from '@/components/footer'
+
+function SectionLabel({ index, children }: { index: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-3 border-t border-border pt-5">
+      <span className="font-mono text-[11px] text-primary">{index}</span>
+      <span className="label-mono">{children}</span>
+    </div>
+  )
+}
+
+const steps = [
+  {
+    n: '01',
+    title: 'Brief before geometry',
+    body: 'blender-director fixes the asset tier, triangle and texture budget, style, and export target before a single vertex exists.',
+  },
+  {
+    n: '02',
+    title: 'Specialists execute',
+    body: 'Hard-surface, UV, materials, lighting and more run as Python inside your open Blender session through MCP — no narrated clicks.',
+  },
+  {
+    n: '03',
+    title: 'Validate, then ship',
+    body: 'qa-review and asset-optimization check naming, scale and budgets, then the engine skill writes a clean FBX or glTF.',
+  },
+]
 
 export default function HomePage() {
-  const categoryCards = [
-    {
-      icon: Cpu,
-      title: 'Orchestration',
-      desc: 'blender-director plans pipelines, locks genre/style/world, and routes specialists automatically.',
-      accent: 'bg-orange-500/10 text-orange-600',
-      id: 'orchestration',
-    },
-    {
-      icon: Box,
-      title: 'Modeling',
-      desc: 'Props, vehicles, hard surface, environments, vegetation, characters, creatures, and archetypes.',
-      accent: 'bg-blue-500/10 text-blue-600',
-      id: 'modeling',
-    },
-    {
-      icon: Layers,
-      title: 'Production',
-      desc: 'Sculpt, retopo, UV, materials, textures, hair groom, cloth sim, and lookdev loops.',
-      accent: 'bg-violet-500/10 text-violet-600',
-      id: 'workflow',
-    },
-    {
-      icon: Zap,
-      title: 'Technical',
-      desc: 'Geometry nodes, lighting, cinematography, rendering, compositing, VFX, physics, rigging, animation.',
-      accent: 'bg-yellow-500/10 text-yellow-600',
-      id: 'technical',
-    },
-    {
-      icon: Blocks,
-      title: 'Pipeline',
-      desc: 'Scene assembly, LODs, collision, Unity/Unreal/Godot export, QA review, and archviz delivery.',
-      accent: 'bg-green-500/10 text-green-600',
-      id: 'pipeline',
-    },
-    {
-      icon: Palette,
-      title: 'Art Styles',
-      desc: 'From realistic and anime to pixel, HD-2D, noir, painterly, voxel, Frutiger Aero, and more.',
-      accent: 'bg-pink-500/10 text-pink-600',
-      id: 'style-extended',
-    },
-    {
-      icon: Ghost,
-      title: 'Horror Packs',
-      desc: 'Cosmic, body, analog/VHS, liminal/Backrooms, folk, mascot, dreamcore, and indie horror lanes.',
-      accent: 'bg-red-500/10 text-red-600',
-      id: 'horror-packs',
-    },
-    {
-      icon: Globe2,
-      title: 'Worlds & Moods',
-      desc: 'Fantasy, punk sci-fi, historical, apocalypse, biomes — plus cozy, gritty, neon, brutalist moods.',
-      accent: 'bg-cyan-500/10 text-cyan-600',
-      id: 'worlds',
-    },
-    {
-      icon: Gamepad2,
-      title: 'Gameplay Genres',
-      desc: 'Shooter, RPG, soulslike, stealth, metroidvania, strategy/sim, racing, VN, open world, and more.',
-      accent: 'bg-indigo-500/10 text-indigo-600',
-      id: 'genres',
-    },
-  ]
+  const [featured, ...quotes] = press
 
   return (
-    <div className="flex flex-col">
+    <>
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="relative h-[520px] md:h-[600px] w-full">
-          <Image
-            src="/banner.png"
-            alt="Blender Skills — sci-fi spacecraft render"
-            fill
-            className="object-cover object-center brightness-[0.35]"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/10 via-background/30 to-background" />
+      <section className="relative h-[100svh] max-h-[980px] min-h-[680px] overflow-hidden">
+        <div className="absolute inset-0">
+          <HeroCanvas />
         </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
 
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 pb-16">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-medium text-primary mb-6">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-            {SKILL_COUNT} Skills · {REF_COUNT}+ Refs · Blender MCP · v{SITE_VERSION}
-          </div>
+        <div className="pointer-events-none relative z-10 flex h-full flex-col items-center justify-center px-5 pt-16 text-center">
+          <Link
+            href="/docs"
+            className="pointer-events-auto mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/40 px-3.5 py-1 text-[13px] text-muted-foreground backdrop-blur transition-colors hover:text-foreground"
+          >
+            <span className="font-medium text-foreground">v{SITE_VERSION}</span>
+            <span className="h-3 w-px bg-white/15" />
+            New documentation and reviewer fixes
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
 
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.08] max-w-4xl">
-            Your Senior{' '}
-            <span className="text-primary">Technical Art</span>{' '}
-            Team
+          <h1 className="max-w-5xl text-[clamp(2.5rem,6.2vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-foreground [text-wrap:balance]">
+            The technical art&nbsp;team
+            <br />
+            <span className="text-white/45">your AI agent was&nbsp;missing.</span>
           </h1>
 
-          <p className="mt-6 text-lg md:text-xl text-white/70 max-w-2xl leading-relaxed">
-            {SKILL_COUNT} specialist skills for{' '}
-            <span className="text-white font-medium">Cursor</span>,{' '}
-            <span className="text-white font-medium">Claude Code</span>,{' '}
-            <span className="text-white font-medium">Kiro</span>,{' '}
-            <span className="text-white font-medium">Codex</span>,{' '}
-            <span className="text-white font-medium">Muse</span>, and{' '}
-            <span className="text-white font-medium">Antigravity</span>.
-            Every skill executes directly inside Blender via MCP — production pipelines, not tutorials.
+          <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/60">
+            {SKILL_COUNT} specialist skills that plan budgets, model, unwrap, shade, validate and export — executed live in
+            Blender through MCP.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/getting-started"
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors"
-            >
-              Get Started <ArrowRight className="h-4 w-4" />
+          <div className="pointer-events-auto mt-9 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/docs/installation" className="btn-primary">
+              Get started <span className="opacity-60">— it&apos;s free</span> <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link
-              href="/skills"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/10 backdrop-blur px-6 py-3 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
-            >
-              Browse Skills
+            <Link href="/docs/skills" className="btn-secondary">
+              Browse {SKILL_COUNT} skills
             </Link>
-            <Link
-              href="https://github.com/arjun988/blender-skills"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/10 backdrop-blur px-6 py-3 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
-            >
-              <Github className="h-4 w-4" /> GitHub
-            </Link>
+          </div>
+
+          <p className="mt-6 font-mono text-[11px] text-white/35">
+            v{SITE_VERSION} &nbsp;|&nbsp; MIT &nbsp;|&nbsp; Claude Code · Cursor · Muse · Antigravity · Kiro · Codex
+          </p>
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-8 z-10 flex justify-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.06] bg-white/[0.04] px-4 py-2 text-xs text-white/45 backdrop-blur">
+            <Move3d className="h-3.5 w-3.5" /> Press and drag to orbit
+          </span>
+        </div>
+      </section>
+
+      {/* Coverage strip */}
+      <section className="border-y border-border">
+        <div className="container-page flex flex-col gap-4 py-6 md:flex-row md:items-center md:gap-10">
+          <p className="label-mono shrink-0">Covered independently by</p>
+          <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+            <div className="marquee flex w-max gap-14">
+              {[...alsoCoveredBy, ...alsoCoveredBy].map((c, i) => (
+                <a
+                  key={`${c.name}-${i}`}
+                  href={c.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="whitespace-nowrap text-[15px] font-medium text-white/40 transition-colors hover:text-foreground"
+                >
+                  {c.name}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Platforms */}
-      <section className="border-y bg-muted/40">
-        <div className="max-w-screen-xl mx-auto px-6 py-14 space-y-8">
-          <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary flex items-center justify-center gap-2">
-              <Sparkles className="h-3.5 w-3.5" /> Works with your agent
-            </p>
-            <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
-              Built for Cursor, Claude Code, Kiro, Codex, Muse &amp; Antigravity
-            </h2>
-            <p className="text-muted-foreground text-sm md:text-base">
-              Same skill pack, same Blender MCP execution model — drop skills into the agent you already use.
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {platforms.map((p) => (
-              <div key={p.name} className="rounded-xl border bg-card p-5 space-y-2 hover:shadow-md transition-shadow">
-                <p className="font-semibold text-lg">{p.name}</p>
-                <p className="text-sm text-muted-foreground leading-relaxed">{p.blurb}</p>
+      {/* Statement */}
+      <section className="container-page py-28 md:py-36">
+        <SectionLabel index="01">Why it exists</SectionLabel>
+        <p className="mt-10 max-w-5xl text-[clamp(1.75rem,3.6vw,3.1rem)] font-medium leading-[1.12] tracking-[-0.03em] text-white/35">
+          Agents know Blender&apos;s vocabulary.{' '}
+          <span className="text-foreground">They don&apos;t know your budget.</span> Blender Skills gives them {SKILL_COUNT}{' '}
+          production playbooks, {REF_COUNT}+ references, and{' '}
+          <span className="text-foreground">the discipline to validate before export.</span>
+        </p>
+
+        <dl className="mt-20 grid grid-cols-2 border-t border-border md:grid-cols-4">
+          {[
+            { k: 'Specialist skills', v: String(SKILL_COUNT) },
+            { k: 'Reference docs', v: `${REF_COUNT}+` },
+            { k: 'GitHub stars', v: <RepoStatValue kind="stars" /> },
+            { k: 'Forks', v: <RepoStatValue kind="forks" /> },
+          ].map((s, i) => (
+            <div key={s.k} className={`border-b border-border py-8 md:border-b-0 ${i % 2 ? 'pl-6' : ''} md:pl-6 md:first:pl-0 ${i ? 'md:border-l' : ''}`}>
+              <dt className="label-mono">{s.k}</dt>
+              <dd className="mt-3 text-5xl font-semibold tracking-[-0.04em] text-foreground">{s.v}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* How it works */}
+      <section className="container-page pb-28 md:pb-36">
+        <SectionLabel index="02">How it works</SectionLabel>
+        <div className="mt-10 grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
+          <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.035em] md:text-5xl">
+            One prompt.
+            <br />
+            <span className="text-white/40">A routed pipeline.</span>
+          </h2>
+          <div className="grid gap-8 sm:grid-cols-3">
+            {steps.map((s) => (
+              <div key={s.n}>
+                <p className="font-mono text-xs text-primary">{s.n}</p>
+                <h3 className="mt-3 font-medium text-foreground">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
               </div>
             ))}
           </div>
         </div>
+
+        <div className="mt-14 overflow-hidden rounded-2xl border border-border bg-[#0d0d0d]">
+          <div className="flex items-center gap-3 border-b border-border px-4 py-2.5 font-mono text-[11px] text-muted-foreground">
+            <span className="flex gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
+              <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
+              <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
+            </span>
+            <span>routing / soulslike-ruin-kit</span>
+            <span className="ml-auto hidden sm:inline">{workflows.length} pipelines in the docs</span>
+          </div>
+          <div className="bg-dot-grid p-4 md:p-8">
+            <NodeGraph />
+          </div>
+        </div>
       </section>
 
-      {/* Stats */}
-      <section className="border-b bg-muted/50">
-        <div className="max-w-screen-xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-border">
-          {[
-            { icon: Blocks, value: String(SKILL_COUNT), label: 'Specialist Skills' },
-            { icon: BookOpen, value: String(REF_COUNT) + '+', label: 'Reference Files' },
-            { icon: Zap, value: '12+', label: 'Workflow Pipelines' },
-            { icon: Palette, value: String(skillCategories.length), label: 'Skill Categories' },
-          ].map(({ icon: Icon, value, label }) => (
-            <div key={label} className="flex items-center gap-4 px-6 py-4 first:pl-0 last:pr-0">
-              <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                <Icon className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold leading-none">{value}</p>
-                <p className="text-sm text-muted-foreground mt-1">{label}</p>
-              </div>
-            </div>
+      {/* Skill index */}
+      <section className="container-page pb-28 md:pb-36">
+        <SectionLabel index="03">The pack</SectionLabel>
+        <div className="mt-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.035em] md:text-5xl">
+            Every discipline.
+            <br />
+            <span className="text-white/40">{skillCategories.length} categories.</span>
+          </h2>
+          <Link href="/docs/skills" className="btn-secondary self-start md:self-auto">
+            Open skill catalog <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <ul className="mt-12 border-t border-border">
+          {skillCategories.map((cat, i) => (
+            <li key={cat.id}>
+              <Link
+                href={`/docs/skills#cat-${cat.id}`}
+                className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 border-b border-border py-5 transition-colors hover:bg-white/[0.015] md:grid-cols-[3rem_16rem_1fr_4rem]"
+              >
+                <span className="font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-lg font-medium tracking-tight text-foreground transition-colors group-hover:text-primary">{cat.title}</span>
+                <span className="hidden truncate font-mono text-xs text-muted-foreground md:block">
+                  {cat.skills.map((s) => s.name).join('  ·  ')}
+                </span>
+                <span className="flex items-center justify-end gap-2 font-mono text-xs text-muted-foreground">
+                  {cat.skills.length}
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
+                </span>
+              </Link>
+            </li>
           ))}
+        </ul>
+      </section>
+
+      {/* Press */}
+      <section>
+        <div className="container-page pb-28 md:pb-36">
+          <SectionLabel index="04">What reviewers wrote</SectionLabel>
+
+          <figure className="mt-12 max-w-4xl">
+            <blockquote className="text-[clamp(1.6rem,3.2vw,2.6rem)] font-medium leading-[1.18] tracking-[-0.025em] text-foreground">
+              “{featured.quote}”
+            </blockquote>
+            <figcaption className="mt-6 flex items-center gap-3 text-sm">
+              <span className="font-medium text-foreground">{featured.source}</span>
+              <span className="text-muted-foreground">
+                {featured.kind} · {featured.date}
+              </span>
+              <a href={featured.href} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline underline-offset-4 hover:text-foreground">
+                Read
+              </a>
+            </figcaption>
+          </figure>
+
+          <div className="mt-16 grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
+            {quotes.map((q, i) => (
+              <a
+                key={`${q.source}-${i}`}
+                href={q.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col justify-between gap-8 border-b border-r border-border p-7 transition-colors hover:bg-white/[0.02]"
+              >
+                <p className="text-[15px] leading-relaxed text-foreground/85">“{q.quote}”</p>
+                <div className="flex items-end justify-between gap-4">
+                  <div>
+                    <p className="text-sm font-medium text-foreground">{q.source}</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      {q.kind} · {q.date}
+                    </p>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-foreground" />
+                </div>
+              </a>
+            ))}
+          </div>
+          <p className="mt-6 text-xs text-muted-foreground">
+            Quotes are verbatim and unedited. We don&apos;t write testimonials — every source is linked.
+          </p>
+        </div>
+      </section>
+
+      {/* Accountability */}
+      <section className="container-page pb-28 md:pb-36">
+        <SectionLabel index="05">Flagged in public, fixed in public</SectionLabel>
+        <div className="mt-10 grid gap-12 md:grid-cols-[1fr_1.6fr]">
+          <div>
+            <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.035em] md:text-5xl">
+              Reviewers found
+              <br />
+              <span className="text-white/40">real problems.</span>
+            </h2>
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted-foreground">
+              Each one is listed with who raised it and what shipped. The open item stays on the list until it&apos;s done.
+            </p>
+          </div>
+          <div className="overflow-hidden rounded-xl border border-border">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border bg-white/[0.02] text-left">
+                  <th className="label-mono px-4 py-3 font-normal">Issue</th>
+                  <th className="label-mono hidden px-4 py-3 font-normal sm:table-cell">Raised by</th>
+                  <th className="label-mono px-4 py-3 text-right font-normal">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {reviewerFixes.map((f) => (
+                  <tr key={f.flagged} className="border-b border-border align-top last:border-0">
+                    <td className="px-4 py-4">
+                      <p className="text-foreground">{f.flagged}</p>
+                      <p className="mt-1 text-muted-foreground">{f.fix}</p>
+                    </td>
+                    <td className="hidden px-4 py-4 text-xs text-muted-foreground sm:table-cell">{f.by}</td>
+                    <td className="px-4 py-4 text-right">
+                      <span className={`whitespace-nowrap font-mono text-xs ${f.open ? 'text-amber-400' : 'text-emerald-400'}`}>
+                        {f.open ? 'Open' : f.version}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
       {/* Install */}
-      <section className="max-w-screen-xl mx-auto w-full px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
-        <div className="space-y-5">
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary">Installation</p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-            Clone and go.<br />Production-ready.
-          </h2>
-          <div className="rounded-lg border border-yellow-500/40 bg-yellow-500/5 px-4 py-3 text-sm text-muted-foreground">
-            <span className="font-semibold text-foreground">Marketplace under review — </span>
-            install from GitHub for Claude Code, Cursor, Kiro, Codex, Muse, and Antigravity.
-          </div>
-          <p className="text-muted-foreground leading-relaxed">
-            All {SKILL_COUNT} skills and {REF_COUNT}+ reference files drop into your agent context.
-            Pair with Blender MCP and the agent executes inside your live Blender session.
-          </p>
-          <Link
-            href="/getting-started"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-          >
-            Full setup for every platform <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-        <div className="rounded-xl border bg-card shadow-sm overflow-hidden">
-          <div className="flex items-center gap-1.5 px-4 py-3 border-b bg-muted/60">
-            <div className="h-2.5 w-2.5 rounded-full bg-red-400" />
-            <div className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
-            <div className="h-2.5 w-2.5 rounded-full bg-green-400" />
-            <span className="ml-2 text-xs text-muted-foreground font-mono">Terminal</span>
-          </div>
-          <div className="p-5 space-y-2 font-mono text-sm">
-            <p>
-              <span className="text-muted-foreground select-none">$ </span>
-              <span className="text-foreground">git clone https://github.com/arjun988/blender-skills.git</span>
+      <section className="container-page pb-28 md:pb-36">
+        <SectionLabel index="06">Install</SectionLabel>
+        <div className="mt-10 grid items-start gap-12 lg:grid-cols-2">
+          <div>
+            <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.035em] md:text-5xl">
+              Sixty seconds
+              <br />
+              <span className="text-white/40">to your first brief.</span>
+            </h2>
+            <p className="mt-6 max-w-md leading-relaxed text-muted-foreground">
+              The same {SKILL_COUNT} skills work in every supported agent. Install the pack, connect Blender MCP, and ask
+              for an asset.
             </p>
-            <p>
-              <span className="text-muted-foreground select-none">$ </span>
-              <span className="text-foreground">cp -r blender-skills/.claude/skills .claude/skills/</span>
-            </p>
-            <p className="text-green-600 dark:text-green-400 pt-1">✓ {SKILL_COUNT} skills ready in your project</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Categories */}
-      <section className="border-t bg-muted/30">
-        <div className="max-w-screen-xl mx-auto px-6 py-20 space-y-12">
-          <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary">{SKILL_COUNT} Skills</p>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Every discipline. One pack.</h2>
-            <p className="text-muted-foreground">
-              Modeling through engine export — plus genre, style, world, mood, and horror packs with deep reference docs for every subtype.
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {categoryCards.map((cat) => (
-              <Link
-                key={cat.title}
-                href={`/skills#${cat.id}`}
-                className="rounded-xl border bg-card p-6 space-y-4 hover:shadow-md transition-shadow block"
-              >
-                <div className={`h-10 w-10 rounded-lg flex items-center justify-center ${cat.accent}`}>
-                  <cat.icon className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="font-semibold">{cat.title}</h3>
-                  <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{cat.desc}</p>
-                </div>
+            <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
+              {platforms.map((p) => (
+                <li key={p.name} className="flex items-center gap-2 text-foreground/80">
+                  <span className="h-1 w-1 rounded-full bg-primary" />
+                  {p.name}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link href="/docs/installation" className="btn-primary">
+                Read the install guide <ArrowRight className="h-4 w-4" />
               </Link>
-            ))}
-          </div>
-
-          <div className="text-center">
-            <Link
-              href="/skills"
-              className="inline-flex items-center gap-2 rounded-lg border px-5 py-2.5 text-sm font-medium hover:bg-accent transition-colors"
-            >
-              View all {SKILL_COUNT} skills in detail <ArrowRight className="h-4 w-4 text-primary" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="max-w-screen-xl mx-auto px-6 py-20 space-y-12">
-        <div className="text-center space-y-3 max-w-2xl mx-auto">
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary">How It Works</p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">MCP-first execution</h2>
-          <p className="text-muted-foreground">
-            Skills don&apos;t write tutorials — they execute. Actions run inside your Blender session via the BlenderMCP addon.
-          </p>
-        </div>
-
-        <div className="grid sm:grid-cols-3 gap-6">
-          {[
-            {
-              step: '01',
-              title: 'Prompt in your agent',
-              desc: 'Use Cursor, Claude Code, Kiro, Codex, Muse, or Antigravity. blender-director plans the pipeline and selects genre, style, and discipline skills.',
-            },
-            {
-              step: '02',
-              title: 'MCP executes in Blender',
-              desc: 'Skills call BlenderMCP tools directly — objects, materials, cameras, sims, UVs, renders — in your live session.',
-            },
-            {
-              step: '03',
-              title: 'Validate and export',
-              desc: 'qa-review and asset-optimization gate quality. unity-export, unreal-export, or godot-export ships engine-ready files.',
-            },
-          ].map((item) => (
-            <div key={item.step} className="relative rounded-xl border p-6 space-y-3">
-              <span className="text-5xl font-black text-muted/80 leading-none select-none">{item.step}</span>
-              <h3 className="font-semibold text-base">{item.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                View on GitHub
+              </a>
             </div>
-          ))}
+          </div>
+          <InstallTabs />
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="border-t bg-primary/5">
-        <div className="max-w-screen-xl mx-auto px-6 py-20 text-center space-y-6">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Ready to build?</h2>
-          <p className="text-muted-foreground max-w-xl mx-auto">
-            Install Blender Skills for Cursor, Claude Code, Kiro, Codex, Muse, or Antigravity and start your first production asset in minutes.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/getting-started"
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-8 py-3 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors"
-            >
-              Get Started <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="https://github.com/arjun988/blender-skills"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border px-8 py-3 text-sm font-semibold hover:bg-accent transition-colors"
-            >
-              <Github className="h-4 w-4" /> View on GitHub
-            </Link>
-          </div>
-        </div>
-      </section>
-    </div>
+      <Footer />
+    </>
   )
 }
