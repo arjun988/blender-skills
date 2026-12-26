@@ -2,69 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Claude orange theme — sourced from tweakcn.com/editor/theme */
 @layer base {
   :root {
-    --background: 40 30% 98%;
-    --foreground: 20 14% 8%;
+    --background: 0 0% 4%;
+    --foreground: 0 0% 93%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 20 14% 8%;
+    --card: 0 0% 6.5%;
+    --card-foreground: 0 0% 93%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 20 14% 8%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 93%;
 
-    /* Claude orange — hsl(25, 90%, 48%) */
-    --primary: 25 90% 48%;
-    --primary-foreground: 40 30% 98%;
+    --primary: 16 100% 55%;
+    --primary-foreground: 0 0% 4%;
 
-    --secondary: 28 15% 93%;
-    --secondary-foreground: 20 14% 12%;
+    --secondary: 0 0% 11%;
+    --secondary-foreground: 0 0% 93%;
 
-    --muted: 28 12% 93%;
-    --muted-foreground: 25 8% 46%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 56%;
 
-    --accent: 28 15% 90%;
-    --accent-foreground: 20 14% 12%;
+    --accent: 0 0% 12%;
+    --accent-foreground: 0 0% 93%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 40 30% 98%;
+    --destructive: 0 72% 56%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 25 12% 88%;
-    --input: 25 12% 88%;
-    --ring: 25 90% 48%;
+    --border: 0 0% 13%;
+    --input: 0 0% 15%;
+    --ring: 16 100% 55%;
 
-    --radius: 0.6rem;
-  }
+    --radius: 0.625rem;
 
-  .dark {
-    --background: 20 12% 7%;
-    --foreground: 40 20% 95%;
-
-    --card: 20 10% 10%;
-    --card-foreground: 40 20% 95%;
-
-    --popover: 20 12% 7%;
-    --popover-foreground: 40 20% 95%;
-
-    --primary: 25 85% 52%;
-    --primary-foreground: 20 12% 7%;
-
-    --secondary: 20 8% 16%;
-    --secondary-foreground: 40 20% 90%;
-
-    --muted: 20 8% 16%;
-    --muted-foreground: 25 6% 58%;
-
-    --accent: 20 8% 18%;
-    --accent-foreground: 40 20% 90%;
-
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 40 20% 95%;
-
-    --border: 20 8% 18%;
-    --input: 20 8% 18%;
-    --ring: 25 85% 52%;
+    --blender-orange: 16 100% 55%;
+    --blender-amber: 40 92% 52%;
+    --blender-blue: 228 100% 62%;
+    --socket-geometry: 160 70% 45%;
+    --socket-shader: 120 40% 55%;
+    --socket-vector: 240 50% 66%;
+    --socket-color: 50 70% 52%;
+    --socket-string: 210 90% 68%;
+    --socket-object: 25 80% 62%;
+    --socket-float: 0 0% 60%;
   }
 }
 
@@ -72,41 +51,137 @@
   * {
     @apply border-border;
   }
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
   body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+  ::selection {
+    background: hsl(var(--primary));
+    color: #0a0a0a;
   }
 }
 
-/* Syntax highlight for code blocks */
-pre {
-  @apply bg-muted rounded-lg p-4 overflow-x-auto text-sm leading-relaxed;
-}
-
 code {
-  @apply bg-muted text-primary rounded px-1.5 py-0.5 text-sm font-mono;
+  @apply rounded-md border border-white/[0.06] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[0.84em] text-foreground;
 }
 
 pre code {
-  @apply bg-transparent p-0 text-foreground;
+  @apply border-0 bg-transparent p-0 text-[13px];
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  @apply bg-transparent;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-border rounded-full;
-}
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-muted-foreground/40;
+  @apply rounded-full bg-white/10;
 }
 
-/* Sidebar active link */
-.sidebar-link-active {
-  @apply bg-primary/10 text-primary font-medium;
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-5 md:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-[hsl(16_100%_62%)];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-white/20 hover:bg-white/[0.06];
+  }
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#ededed] px-4 py-2 text-sm font-medium text-[#0a0a0a] shadow-[inset_0_-1px_0_rgba(0,0,0,0.25)] transition-colors hover:bg-white;
+  }
+
+  .label-mono {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground;
+  }
+
+  /* Documentation typography */
+  .docs-prose {
+    @apply text-[15px] leading-7 text-foreground/80;
+  }
+  .docs-prose > * + * {
+    @apply mt-5;
+  }
+  .docs-prose h2:not(.not-prose *) {
+    @apply mt-14 scroll-mt-24 border-t border-border pt-10 text-2xl font-semibold tracking-tight text-foreground;
+  }
+  .docs-prose h2:not(.not-prose *):first-child {
+    @apply mt-0 border-t-0 pt-0;
+  }
+  .docs-prose h3:not(.not-prose *) {
+    @apply mt-10 scroll-mt-24 text-lg font-semibold tracking-tight text-foreground;
+  }
+  .docs-prose h2:not(.not-prose *) + *,
+  .docs-prose h3:not(.not-prose *) + * {
+    @apply mt-3;
+  }
+  .docs-prose a:not(.not-prose):not(.not-prose *) {
+    @apply font-medium text-foreground underline decoration-primary/60 underline-offset-4 transition-colors hover:decoration-primary;
+  }
+  .docs-prose strong:not(.not-prose *) {
+    @apply font-semibold text-foreground;
+  }
+  .docs-prose ul:not(.not-prose *) {
+    @apply list-disc space-y-2 pl-5 marker:text-white/25;
+  }
+  .docs-prose ol:not(.not-prose *) {
+    @apply list-decimal space-y-2 pl-5 marker:font-mono marker:text-sm marker:text-white/40;
+  }
+  .docs-prose table:not(.not-prose *) {
+    @apply w-full border-separate border-spacing-0 overflow-hidden rounded-lg border border-border text-sm;
+  }
+  .docs-prose thead th:not(.not-prose *) {
+    @apply border-b border-border bg-white/[0.02] px-4 py-2.5 text-left text-xs font-medium uppercase tracking-wider text-muted-foreground;
+  }
+  .docs-prose tbody td:not(.not-prose *) {
+    @apply border-b border-border px-4 py-3 align-top;
+  }
+  .docs-prose tbody tr:last-child td:not(.not-prose *) {
+    @apply border-b-0;
+  }
+}
+
+@layer utilities {
+  .bg-dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .wire-flow {
+    stroke-dasharray: 6 8;
+    animation: wire-flow 1.6s linear infinite;
+  }
+  .marquee {
+    animation: marquee 40s linear infinite;
+  }
+}
+
+@keyframes wire-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wire-flow,
+  .marquee {
+    animation: none;
+  }
 }

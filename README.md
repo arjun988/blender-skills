@@ -7,7 +7,7 @@
 **95 Specialized Skills for Blender Artists.**
 **Transform Cursor, Claude Code, Kiro, Codex, Muse, and Antigravity into your Senior Technical Art team — not a tutorial bot.**
 
-[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](version.json)
+[![Version](https://img.shields.io/badge/version-2.1.0-blue.svg)](version.json)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Skills](https://img.shields.io/badge/skills-95-orange.svg)](.claude/skills/)
 [![Blender MCP](https://img.shields.io/badge/Blender_MCP-integrated-blueviolet.svg)](docs/BLENDER_MCP_SETUP.md)
