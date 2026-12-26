@@ -1,47 +1,58 @@
 import type { Metadata } from 'next'
+import { Footer } from '@/components/footer'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Blender Skills',
+  title: 'Privacy Policy',
 }
 
 export default function PrivacyPage() {
   return (
-    <div className="max-w-2xl mx-auto px-6 py-16 space-y-8 text-sm text-muted-foreground leading-relaxed">
+    <>`n    <div className="max-w-2xl mx-auto px-6 pt-36 pb-24 space-y-8 text-sm text-muted-foreground leading-relaxed">
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold text-foreground">Privacy Policy</h1>
-        <p>Last updated: July 5, 2026</p>
+        <h1 className="text-3xl font-semibold tracking-tight text-foreground">Privacy Policy</h1>
+        <p>Last updated: December 27, 2026</p>
       </div>
 
       <section className="space-y-2">
         <h2 className="text-base font-semibold text-foreground">Overview</h2>
         <p>
-          Blender Skills is an open-source plugin for Claude Code, Cursor, and Kiro. It runs entirely
-          on your local machine and does not collect, store, or transmit any personal data.
+          Blender Skills is an open-source skill pack for Cursor, Claude Code, Kiro, Codex, Muse, and Antigravity. The
+          skills are local Markdown files and do not collect, store, or transmit personal data.
         </p>
       </section>
 
       <section className="space-y-2">
         <h2 className="text-base font-semibold text-foreground">Data Collection</h2>
         <p>
-          Blender Skills collects <strong className="text-foreground">no data</strong>. There is no backend,
-          no analytics, no telemetry, and no user accounts. The plugin consists entirely of
-          local skill files that run inside your AI coding assistant.
+          The skill pack collects <strong className="text-foreground">no data</strong>. There is no backend, no
+          analytics, no telemetry, and no user accounts.
+        </p>
+        <p>
+          This website is a static site with no analytics or cookies. To show current star and fork counts, your
+          browser requests public repository data from <code>api.github.com</code>, which is subject to GitHub&apos;s
+          privacy policy.
         </p>
       </section>
 
       <section className="space-y-2">
         <h2 className="text-base font-semibold text-foreground">Third-Party Services</h2>
-        <p>
-          This plugin integrates with:
-        </p>
+        <p>Depending on how you use the pack, these services may be involved:</p>
         <ul className="list-disc list-inside space-y-1 pl-2">
           <li>
-            <strong className="text-foreground">Blender MCP</strong> — runs locally on your machine.
-            No data leaves your system.
+            <strong className="text-foreground">Blender MCP</strong> — runs locally and connects your agent to Blender
+            on <code>localhost</code>.
           </li>
           <li>
-            <strong className="text-foreground">Claude Code / Cursor / Kiro</strong> — your prompts
-            are processed by those platforms under their own privacy policies.
+            <strong className="text-foreground">Your AI agent</strong> — prompts, scene details, and viewport
+            screenshots are processed by your agent&apos;s provider under its own privacy policy.
+          </li>
+          <li>
+            <strong className="text-foreground">Meshy (optional)</strong> — the <code>meshy-3d</code> skill sends your
+            prompts or images to Meshy when you choose to generate or retexture a model.
+          </li>
+          <li>
+            <strong className="text-foreground">Asset libraries (optional)</strong> — Blender MCP can download assets
+            from services such as Poly Haven and Sketchfab when you ask it to.
           </li>
         </ul>
       </section>
@@ -58,7 +69,7 @@ export default function PrivacyPage() {
           >
             github.com/arjun988/blender-skills
           </a>
-          . You can audit exactly what the plugin does.
+          . You can audit exactly what the pack does.
         </p>
       </section>
 
@@ -78,5 +89,7 @@ export default function PrivacyPage() {
         </p>
       </section>
     </div>
+      <Footer />
+    </>
   )
 }

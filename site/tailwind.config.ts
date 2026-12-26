@@ -14,7 +14,26 @@ const config: Config = {
       screens: { '2xl': '1400px' },
     },
     extend: {
+      fontFamily: {
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+        display: ['var(--font-display)', 'var(--font-sans)', 'sans-serif'],
+      },
       colors: {
+        blender: {
+          orange: 'hsl(var(--blender-orange))',
+          amber: 'hsl(var(--blender-amber))',
+          blue: 'hsl(var(--blender-blue))',
+        },
+        socket: {
+          geometry: 'hsl(var(--socket-geometry))',
+          shader: 'hsl(var(--socket-shader))',
+          vector: 'hsl(var(--socket-vector))',
+          color: 'hsl(var(--socket-color))',
+          string: 'hsl(var(--socket-string))',
+          object: 'hsl(var(--socket-object))',
+          float: 'hsl(var(--socket-float))',
+        },
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
