@@ -91,7 +91,7 @@ function zipFolder(folder, zipPath) {
 function main() {
   const version = readJson(join(ROOT, 'version.json')).version
   const tag = process.env.GITHUB_REF_NAME
-  if (tag && tag !== `v${version}`) {
+  if (process.env.GITHUB_REF_TYPE === 'tag' && tag !== `v${version}`) {
     throw new Error(`Tag ${tag} does not match version.json (${version})`)
   }
 
