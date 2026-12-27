@@ -30,6 +30,9 @@ export const docsNav: DocGroup[] = [
         description: 'Install the skill pack in Claude Code, Cursor, Kiro, Codex, Muse, or Antigravity.',
         headings: [
           { id: 'requirements', title: 'Requirements' },
+          { id: 'one-command', title: 'One command' },
+          { id: 'lite-pack', title: 'Lite pack' },
+          { id: 'release-zips', title: 'Release zips' },
           { id: 'claude-code', title: 'Claude Code' },
           { id: 'cursor', title: 'Cursor' },
           { id: 'muse-antigravity', title: 'Muse & Antigravity' },

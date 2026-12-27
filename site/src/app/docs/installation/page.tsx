@@ -18,13 +18,42 @@ export default function InstallationPage() {
         </li>
       </ul>
 
+      <h2 id="one-command">One command</h2>
+      <p>
+        From your project, with Node 18 or later. The installer copies skills into the right folder for each agent and
+        always includes the shared <code>references/</code> directory.
+      </p>
+      <CodeBlock
+        title="Terminal"
+        code={`npx --yes github:arjun988/blender-skills -- --agent cursor\nnpx --yes github:arjun988/blender-skills -- --agent all`}
+      />
+      <p>
+        <code>--agent</code> accepts <code>cursor</code>, <code>claude</code>, <code>muse</code>, <code>antigravity</code>,{' '}
+        <code>kiro</code>, <code>codex</code>, or <code>all</code>. Restart the agent after install.
+      </p>
+
+      <h2 id="lite-pack">Lite pack</h2>
+      <p>
+        The full pack is {SKILL_COUNT} skill folders. Lite installs 19 core production skills — director, modeling, UVs,
+        materials, lighting, lookdev, QA, and export — plus two general style skills. Style, horror, world, mood, and
+        genre packs stay out.
+      </p>
+      <CodeBlock title="Terminal" code={`npx --yes github:arjun988/blender-skills -- --agent cursor --pack lite`} />
+      <p>
+        For a custom subset, pass <code>--skills hard-surface,materials,lighting</code>. <code>blender-director</code> is
+        always kept.
+      </p>
+
+      <h2 id="release-zips">Release zips</h2>
+      <p>
+        Each tagged release publishes a full zip and a lite zip, so you can install without cloning. Download them from{' '}
+        <a href="https://github.com/arjun988/blender-skills/releases">GitHub Releases</a>, extract, then run:
+      </p>
+      <CodeBlock title="Terminal" code={`node bin/blender-skills.mjs --agent cursor`} />
+
       <h2 id="claude-code">Claude Code</h2>
       <p>The repository ships its own plugin marketplace, so you can install the whole pack from inside Claude Code.</p>
       <CodeBlock title="Claude Code" code={`/plugin marketplace add arjun988/blender-skills\n/plugin install blender-skills@blender-skills`} />
-      <Callout type="note" title="Official marketplace listing">
-        The listing in Anthropic&apos;s official marketplace is still under review. The repository marketplace above works
-        today.
-      </Callout>
       <p>To install manually instead, copy the skills into your project:</p>
       <CodeBlock
         title="Terminal"
@@ -116,7 +145,7 @@ export default function InstallationPage() {
         </Step>
         <Step title="Check the skill list">
           <p className="text-sm text-muted-foreground">
-            You should see {SKILL_COUNT} skills, including <code>blender-director</code>.
+            A full install shows {SKILL_COUNT} skills, including <code>blender-director</code>. A lite install shows 19.
           </p>
         </Step>
         <Step title="Connect Blender">

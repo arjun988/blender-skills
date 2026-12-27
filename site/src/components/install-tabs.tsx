@@ -14,12 +14,12 @@ const tabs = [
   {
     id: 'cursor',
     label: 'Cursor',
-    lines: ['git clone https://github.com/arjun988/blender-skills.git', 'cp -r blender-skills/.claude/skills/* .cursor/skills/'],
+    lines: ['npx --yes github:arjun988/blender-skills -- --agent cursor'],
   },
   {
     id: 'agents',
     label: 'Muse · Antigravity',
-    lines: ['git clone https://github.com/arjun988/blender-skills.git', 'cp -r blender-skills/.claude/skills/* .agents/skills/'],
+    lines: ['npx --yes github:arjun988/blender-skills -- --agent muse'],
   },
   {
     id: 'mcp',

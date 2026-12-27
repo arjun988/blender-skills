@@ -54,7 +54,7 @@ export default function HomePage() {
           >
             <span className="font-medium text-foreground">v{SITE_VERSION}</span>
             <span className="h-3 w-px bg-white/15" />
-            New documentation and reviewer fixes
+            Installer, lite pack, and release zips
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
 
@@ -92,7 +92,20 @@ export default function HomePage() {
 
       {/* Coverage strip */}
       <section className="border-y border-border">
-        <div className="container-page flex flex-col gap-4 py-6 md:flex-row md:items-center md:gap-10">
+        <div className="container-page flex flex-col gap-5 py-6 lg:flex-row lg:items-center lg:gap-10">
+          <a
+            href="https://trendshift.io/repositories/74897?utm_source=repository-badge&utm_medium=badge&utm_campaign=badge-repository-74897"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0"
+          >
+            <img
+              src="https://trendshift.io/api/badge/repositories/74897"
+              alt="arjun988/blender-skills | Trendshift"
+              width={250}
+              height={55}
+            />
+          </a>
           <p className="label-mono shrink-0">Covered independently by</p>
           <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
             <div className="marquee flex w-max gap-14">

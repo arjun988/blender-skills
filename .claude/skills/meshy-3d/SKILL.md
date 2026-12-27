@@ -57,7 +57,7 @@ from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 
 API = "https://api.meshy.ai"
-USER_AGENT = "blender-skills/2.1.0"
+USER_AGENT = "blender-skills/2.2.0"
 VERSIONS = {"text-to-3d": "v2", "image-to-3d": "v1",
             "multi-image-to-3d": "v1", "retexture": "v2"}
 

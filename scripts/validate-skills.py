@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CLAUDE_SKILLS = ROOT / ".claude" / "skills"
 CURSOR_SKILLS = ROOT / ".cursor" / "skills"
 VERSION_FILE = ROOT / "version.json"
+PACKAGE_FILE = ROOT / "package.json"
+LITE_FILE = ROOT / "packs" / "lite.json"
 MCP_FILES = [ROOT / ".mcp.json", ROOT / ".cursor" / "mcp.json"]
 
 REQUIRED_TOP = ("name", "description", "license", "metadata")
@@ -196,6 +198,30 @@ def main() -> int:
         errors.append(
             f"version.json skills={version.get('skills')} but found {len(claude_dirs)} skill folders"
         )
+
+    try:
+        package = json.loads(PACKAGE_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"package.json: {exc}")
+        package = {}
+    if package.get("version") != version.get("version"):
+        errors.append(
+            f"package.json version {package.get('version')!r} does not match version.json {version.get('version')!r}"
+        )
+
+    try:
+        lite = json.loads(LITE_FILE.read_text(encoding="utf-8"))
+        lite_skills = lite.get("skills", [])
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"packs/lite.json: {exc}")
+        lite_skills = []
+    if "blender-director" not in lite_skills:
+        errors.append("packs/lite.json must include blender-director")
+    unknown_lite = [name for name in lite_skills if name not in skill_names]
+    if unknown_lite:
+        errors.append("packs/lite.json lists unknown skills: " + ", ".join(unknown_lite))
+    if len(lite_skills) != len(set(lite_skills)):
+        errors.append("packs/lite.json contains duplicate skill names")
 
     for mcp_file in MCP_FILES:
         validate_mcp(mcp_file, errors)

@@ -4,6 +4,19 @@ Get the Blender Skills Pack running with Blender MCP.
 
 ## 1. Install Skills
 
+### One command
+
+From your project, with Node 18+:
+
+```bash
+npx --yes github:arjun988/blender-skills -- --agent cursor
+npx --yes github:arjun988/blender-skills -- --agent all --pack lite
+```
+
+Use `--agent cursor|claude|muse|antigravity|kiro|codex|all`. `--pack lite` installs 19 core skills. `--skills hard-surface,materials` installs a custom list and always keeps `blender-director`. Shared `references/` is always copied.
+
+No clone needed: download the full or lite zip from [GitHub Releases](https://github.com/arjun988/blender-skills/releases), then run `node bin/blender-skills.mjs --agent cursor`.
+
 ### Claude Code (Plugin — Recommended)
 
 From your project or globally:
