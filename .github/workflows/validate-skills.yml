@@ -12,5 +12,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
       - name: Validate skill schema and Cursor sync
         run: python scripts/validate-skills.py
+      - name: Smoke-test installer and release packs
+        run: |
+          node bin/blender-skills.mjs --list
+          node bin/blender-skills.mjs --agent cursor --pack lite --dir "$RUNNER_TEMP/bs-install" --dry-run
+          node bin/blender-skills.mjs --agent cursor --pack lite --dir "$RUNNER_TEMP/bs-install"
+          test -f "$RUNNER_TEMP/bs-install/.cursor/skills/blender-director/SKILL.md"
+          test -f "$RUNNER_TEMP/bs-install/.cursor/skills/references/asset-pipeline.md"
+          test ! -d "$RUNNER_TEMP/bs-install/.cursor/skills/horror-style"
+          node scripts/pack-release.mjs
+          test -f dist/blender-skills-$(node -p "require('./version.json').version")-full.zip
+          test -f dist/blender-skills-$(node -p "require('./version.json').version")-lite.zip

@@ -6,6 +6,20 @@ Format: [Semantic Versioning](https://semver.org/) — `Major.Minor.Patch`
 
 ---
 
+## [2.2.0] — 2026-12-27
+
+### Added
+- One-command installer (`npx --yes github:arjun988/blender-skills`) for Cursor, Claude Code, Muse, Antigravity, Kiro, and Codex
+- Lite pack of 19 core production skills, plus `--skills` for a custom subset
+- GitHub Release workflow that publishes full and lite zip archives on version tags
+- Vercel Web Analytics on the documentation site
+
+### Changed
+- Version **2.1.0 → 2.2.0**
+- Install docs cover the installer, lite pack, and release zips
+
+---
+
 ## [2.1.0] — 2026-12-27
 
 ### Added

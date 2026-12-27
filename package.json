@@ -1,0 +1,28 @@
+{
+  "name": "blender-skills",
+  "version": "2.2.0",
+  "description": "Install the Blender Skills pack into Cursor, Claude Code, Muse, Antigravity, Kiro, or Codex.",
+  "license": "MIT",
+  "bin": {
+    "blender-skills": "./bin/blender-skills.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arjun988/blender-skills.git"
+  },
+  "files": [
+    "bin",
+    "packs",
+    ".claude/skills",
+    ".mcp.json",
+    ".cursor/mcp.json",
+    "version.json",
+    "QUICKSTART.md",
+    "docs/BLENDER_MCP_SETUP.md",
+    "LICENSE",
+    "README.md"
+  ]
+}

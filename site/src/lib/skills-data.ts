@@ -1,4 +1,4 @@
-export const SITE_VERSION = '2.1.0'
+export const SITE_VERSION = '2.2.0'
 export const SKILL_COUNT = 95
 export const REF_COUNT = 175
 
