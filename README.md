@@ -7,7 +7,7 @@
 **95 Specialized Skills for Blender Artists.**
 **Transform Cursor, Claude Code, Kiro, Codex, Muse, and Antigravity into your Senior Technical Art team — not a tutorial bot.**
 
-[![Version](https://img.shields.io/badge/version-2.1.0-blue.svg)](version.json)
+[![Version](https://img.shields.io/badge/version-2.2.0-blue.svg)](version.json)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Skills](https://img.shields.io/badge/skills-95-orange.svg)](.claude/skills/)
 [![Blender MCP](https://img.shields.io/badge/Blender_MCP-integrated-blueviolet.svg)](docs/BLENDER_MCP_SETUP.md)
@@ -19,16 +19,26 @@
 [![Antigravity](https://img.shields.io/badge/Antigravity-compatible-orange.svg)](https://antigravity.google/docs/skills/)
 [![Website](https://img.shields.io/badge/website-blender--skills.vercel.app-orange.svg)](https://blender-skills.vercel.app/)
 
+<a href="https://trendshift.io/repositories/74897?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-74897" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/74897" alt="arjun988/blender-skills | Trendshift" width="250" height="55"/></a>
+
 </div>
 
 ---
 
 ## Quick Start
 
-> **Marketplace listing is currently under review by Anthropic.**
-> Install directly from GitHub in the meantime.
-
 Works with **Cursor**, **Claude Code**, **Kiro**, **Codex**, **Muse**, and **Antigravity** — same skill pack, Blender MCP execution.
+
+**One command** (run from your project; needs Node 18+):
+
+```bash
+npx --yes github:arjun988/blender-skills -- --agent cursor
+npx --yes github:arjun988/blender-skills -- --agent cursor --pack lite
+```
+
+`--agent` can be `cursor`, `claude`, `muse`, `antigravity`, `kiro`, `codex`, or `all`. Lite installs 19 core production skills plus shared `references/`.
+
+**Release zip** (no clone): download `blender-skills-<version>-full.zip` or `-lite.zip` from [Releases](https://github.com/arjun988/blender-skills/releases), then run `node bin/blender-skills.mjs --agent cursor` inside the extracted folder.
 
 **Claude Code**
 ```bash

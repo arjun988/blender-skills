@@ -7,7 +7,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <>`n    <div className="max-w-2xl mx-auto px-6 pt-36 pb-24 space-y-8 text-sm text-muted-foreground leading-relaxed">
+    <>
+    <div className="max-w-2xl mx-auto px-6 pt-36 pb-24 space-y-8 text-sm text-muted-foreground leading-relaxed">
       <div className="space-y-2">
         <h1 className="text-3xl font-semibold tracking-tight text-foreground">Privacy Policy</h1>
         <p>Last updated: December 27, 2026</p>
@@ -25,12 +26,13 @@ export default function PrivacyPage() {
         <h2 className="text-base font-semibold text-foreground">Data Collection</h2>
         <p>
           The skill pack collects <strong className="text-foreground">no data</strong>. There is no backend, no
-          analytics, no telemetry, and no user accounts.
+          telemetry, and no user accounts.
         </p>
         <p>
-          This website is a static site with no analytics or cookies. To show current star and fork counts, your
-          browser requests public repository data from <code>api.github.com</code>, which is subject to GitHub&apos;s
-          privacy policy.
+          This website uses Vercel Web Analytics to count page views and visitors. Vercel states that this does not use
+          cookies and does not store personal identifiers. To show current star and fork counts, your browser also
+          requests public repository data from <code>api.github.com</code>, which is subject to GitHub&apos;s privacy
+          policy. The homepage also loads a Trendshift badge image from <code>trendshift.io</code>.
         </p>
       </section>
 

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter_Tight, JetBrains_Mono, Archivo_Black } from 'next/font/google'
 import './globals.css'
+import { Analytics } from '@vercel/analytics/next'
 import { Navbar } from '@/components/navbar'
 import { SITE_URL } from '@/lib/site-data'
 
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-screen flex-col font-sans">
         <Navbar />
         <div className="flex-1">{children}</div>
+        <Analytics />
       </body>
     </html>
   )

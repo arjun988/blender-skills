@@ -1,0 +1,26 @@
+{
+  "id": "lite",
+  "name": "Lite",
+  "description": "Core production skills for ground-up assets. Leaves out style, horror, world, mood, and genre packs.",
+  "skills": [
+    "blender-director",
+    "blender-modeler",
+    "hard-surface",
+    "prop-artist",
+    "environment-artist",
+    "character-artist",
+    "sculpting",
+    "retopology",
+    "uv-workflow",
+    "materials",
+    "texture-workflow",
+    "lighting",
+    "rendering",
+    "lookdev",
+    "asset-optimization",
+    "export-pipeline",
+    "qa-review",
+    "realistic-style",
+    "stylized-style"
+  ]
+}
