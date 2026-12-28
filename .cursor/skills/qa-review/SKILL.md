@@ -37,7 +37,7 @@ Gather brief budgets → Screenshot key angles → Run checklists
 4. Material/light beauty
 5. Vs reference (if reference task)
 
-Use `get_viewport_screenshot` via MCP when connected.
+See `../references/mcp-tools.md` for viewport screenshots and bpy fallbacks.
 
 ## Checklists (load as needed)
 

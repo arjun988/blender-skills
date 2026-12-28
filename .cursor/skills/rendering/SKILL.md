@@ -115,7 +115,7 @@ When matching a photo/concept (`../references/reference-image-match.md`):
 | Exposure | 0.15–0.45 typical; hull must read, not clip white |
 | Preview playback | EEVEE, motion blur off, `taa_samples` 1–8 |
 | Final still | Render at hero `CAM_*` — compare to reference |
-| Compare tool | `get_viewport_screenshot` or bpy render still |
+| Compare tool | Verified camera preview (see `../references/mcp-tools.md`) or bpy render still |
 
 Run `../references/visual-match-checklist.md` before delivery.
 

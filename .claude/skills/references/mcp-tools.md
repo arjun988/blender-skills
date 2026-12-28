@@ -97,11 +97,18 @@ Use for rapid look-dev; verify license (CC0) for shipping assets.
 
 ## Viewport Screenshots
 
-Request viewport captures to validate:
-- Silhouette at gameplay angle
-- Material appearance
-- Lighting mood
-- Scale vs reference object
+Check `tools/list` and read the tool schema and description. Prefer `look` when it supports the requested mode and shading.
+
+| Check | MCP Tool |
+|-------|----------|
+| Baseline, silhouette at gameplay angle, scale vs reference object | `look(mode="viewport", shading="solid")` |
+| Material appearance | `look(mode="viewport", shading="material")` |
+| Camera framing and lighting | `look(mode="camera", shading="rendered")` |
+
+- Use `get_viewport_screenshot` only if advertised — it captures the current viewport.
+- Read the text returned with the image. **Never count a plain viewport fallback as camera or shading validation.**
+- For camera and lighting comparisons, verify the active hero camera and rendered shading.
+- If capture or verification fails, render and inspect a still from the hero camera via `bpy` when possible. Report unverified checks as pending.
 
 ## Export via Code (When No Export Tool)
 

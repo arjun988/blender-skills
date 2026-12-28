@@ -1,12 +1,12 @@
 # Visual Match Checklist
 
-Run after geometry, materials, lighting, and grading when a **reference image** was provided. Use with `get_viewport_screenshot` or hero camera render.
+Run after geometry, materials, lighting, and grading when a **reference image** was provided. See `mcp-tools.md` for viewport screenshots and bpy fallbacks.
 
 **Pass threshold:** ≥ 8/10 categories rated "Match" or "Close". Document remaining gaps honestly.
 
 ## Comparison Method
 
-1. Place reference image beside viewport screenshot (same camera angle).
+1. Place the reference image beside the verified hero camera preview or a still rendered from that camera.
 2. Rate each category: **Match** / **Close** / **Miss**
 3. For each **Miss**, add one actionable fix to the gap list.
 4. Re-run after fixes (max 3 iterations).
