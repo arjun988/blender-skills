@@ -111,7 +111,7 @@ Collision Planning (if game asset)
 
 ### Look Dev & Reference Compare
 - Lighting pass before declaring materials done
-- `get_viewport_screenshot` at hero camera vs reference
+- Compare hero camera preview or still render vs reference (see `mcp-tools.md`)
 - Run `visual-match-checklist.md` when reference was provided
 
 ### Optimization

@@ -35,7 +35,7 @@ When Blender MCP is available, **execute operations through MCP** instead of des
 3. If reference image attached → reference-analysis-template.md BEFORE step 4
 4. Plan operation sequence (non-destructive first)
 5. Execute step-by-step with validation between steps
-6. get_viewport_screenshot after camera, materials, lighting phases
+6. Capture previews after camera, materials, and lighting passes (see mcp-tools.md)
 7. Report object names, counts, and metrics after each phase
 ```
 
@@ -45,10 +45,10 @@ When matching a photo:
 
 | Step | MCP Tool |
 |------|----------|
-| Baseline | `get_viewport_screenshot` |
+| Baseline | Viewport screenshot before changes (see `mcp-tools.md`) |
 | Audit scene | `execute_blender_code` (bounds, materials, collections) |
 | Camera / geometry / materials / lights | `execute_blender_code` |
-| Compare pass | `get_viewport_screenshot` or render still via bpy |
+| Compare pass | Verified hero camera preview or render still via bpy |
 | Save | `execute_blender_code` → `bpy.ops.wm.save_mainfile` |
 
 See `reference-image-match.md` for full workflow and anti-patterns.
