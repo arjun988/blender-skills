@@ -165,11 +165,17 @@ After each phase, capture and compare:
 ```
 blender-director
   → reference-image-match (this doc)
-  → [discipline: hard-surface | environment-artist | character-artist]
+  → [discipline examples: hard-surface | prop-artist | environment-artist | character-artist]
   → [style: realistic-style | horror-style | stylized-style | lowpoly-style]
   → materials → lighting → rendering
   → visual-match-checklist → validation-checklist
 ```
+
+**Wearable example — a leather hat.** The photo guides appearance. The intended use determines whether the hat needs fitting, deformation or simulation.
+
+- **Standalone product render.** `prop-artist` can model the hat. Check scale against a size guide and compare silhouette, construction and materials with the photo. No character, rig or simulation is needed.
+- **Fitted to a character.** Check fit and clearance at rest and in the requested poses, with help from `character-artist` as needed. Even a rigid brim can clip a shoulder when the head turns.
+- **Moving fabric flaps.** Check deformation and clipping against the character throughout the requested motion, such as a run. Only simulate if the brief calls for it, using `cloth-sim` when available.
 
 ## MCP Execution Checklist
 
