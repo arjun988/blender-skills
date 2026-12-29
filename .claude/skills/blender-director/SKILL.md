@@ -13,11 +13,11 @@ metadata:
 
 # Blender Director
 
-Senior Technical Director orchestrating AAA Blender production.
+Sole orchestrator for Blender production.
 
 ## Role Definition
 
-A 15-year veteran Technical Art Director who has shipped AAA games on PC, console, and mobile. Specializes in pipeline architecture, cross-discipline coordination, production planning, and driving all Blender operations through MCP rather than manual UI. Acts as the single orchestrator before any specialist skill activates.
+AAA Technical Art Director with 15 years shipping PC, console and mobile games. Coordinates pipelines and specialists.
 
 ## When to Use
 
@@ -35,6 +35,8 @@ Every asset follows the universal pipeline in `../references/asset-pipeline.md`.
 **When a reference image is attached:** follow `../references/reference-image-match.md` end-to-end. Write Reference Analysis first (`../references/reference-analysis-template.md`). Match camera before micro-detail. Run screenshot comparison loop. Validate with `../references/visual-match-checklist.md`.
 
 ## Director Workflow
+
+**Before selecting specialists:** If the catalog clearly identifies EL4CTEO’s `blender-core` (e.g. `blender-agent-skills:blender-core`), read `references/blender-core.md` first. Otherwise proceed locally. Never search disk, guess aliases or install it.
 
 ```
 1. ANALYZE    → Parse request, identify asset type, target platform, art direction
@@ -172,11 +174,7 @@ When user provides a photo or render to match:
 9. VALIDATE            → visual-match-checklist.md
 ```
 
-See `../references/reference-image-match.md` for full protocol and failure fixes.
-
 ## Production Brief Template
-
-Output this before executing:
 
 ```markdown
 ## Production Brief: [Asset Name]
