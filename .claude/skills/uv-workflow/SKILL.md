@@ -45,7 +45,9 @@ Never place seams on:
 
 ## Texel Density
 
-**Formula:** `Texel Density = Texture Resolution / UV Island Size in UV space`
+`Area-equivalent texel density (px/m) = resolution × sqrt(UV area / physical area)`
+
+For a square texture, resolution is the number of pixels per side. Measure the island's UV area in unit tiles (the full 0–1 tile has area 1) and the corresponding surface area in m².
 
 Target consistency across visible surfaces:
 
