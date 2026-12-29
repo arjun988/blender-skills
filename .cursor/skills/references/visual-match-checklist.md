@@ -2,12 +2,17 @@
 
 Run after geometry, materials, lighting, and grading when a **reference image** was provided. See `mcp-tools.md` for viewport screenshots and bpy fallbacks.
 
-**Pass threshold:** ≥ 8/10 categories rated "Match" or "Close". Document remaining gaps honestly.
+**Pass threshold** — Rate the six fixed categories in the report. Count Match and Close toward a minimum of 80% of applicable categories, rounded up. For six applicable categories, five pass and four fail. Record custom features separately.
+
+- Any auto-fail condition takes precedence. Report FAIL immediately.
+- Mark a category N/A only when outside the match goal. Explain why and exclude it from the count.
+- Report UNSCORED if no categories apply. If evidence is missing for any applicable category, mark that row Pending and report PARTIAL.
+- Otherwise report PASS if the threshold is met and FAIL if it is missed.
 
 ## Comparison Method
 
 1. Place the reference image beside the verified hero camera preview or a still rendered from that camera.
-2. Rate each category: **Match** / **Close** / **Miss**
+2. Rate each applicable category with evidence: **Match** / **Close** / **Miss**
 3. For each **Miss**, add one actionable fix to the gap list.
 4. Re-run after fixes (max 3 iterations).
 
@@ -79,11 +84,14 @@ Run after geometry, materials, lighting, and grading when a **reference image** 
 **Reference:** [description]
 **File:** [path]
 **Iteration:** [1/2/3]
-**Overall:** PASS / PARTIAL / FAIL
+**Overall:** PASS / PARTIAL / FAIL / UNSCORED
+**Auto-fail:** [none or reason]
+**Score:** [Match + Close] / [applicable categories], minimum [round 0.8 × applicable up]
+**Custom features:** [findings outside the score]
 
 | Category | Rating | Notes |
 |----------|--------|-------|
-| Camera | Match/Close/Miss | |
+| Camera | Match / Close / Miss / N/A / Pending | |
 | Silhouette | | |
 | Depth | | |
 | Materials | | |
@@ -104,7 +112,7 @@ Run after geometry, materials, lighting, and grading when a **reference image** 
 
 Fail immediately and fix before delivery if any are true:
 
-- Camera shows wrong side of subject (e.g. rear instead of hero 3/4)
+- A specific view is required and the camera shows the wrong side of the subject (e.g. rear instead of hero 3/4)
 - Hull turns fully white during animation playback
 - Reference requested full ship but camera shows only a small section
 - Structural materials have emission keyframes
