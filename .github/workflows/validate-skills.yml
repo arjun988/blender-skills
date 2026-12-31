@@ -20,6 +20,7 @@ jobs:
       - name: Smoke-test installer and release packs
         run: |
           node bin/blender-skills.mjs --list
+          node bin/blender-skills.mjs -- --agent cursor --dir "$RUNNER_TEMP/bs-sep" --dry-run
           node bin/blender-skills.mjs --agent cursor --pack lite --dir "$RUNNER_TEMP/bs-install" --dry-run
           node bin/blender-skills.mjs --agent cursor --pack lite --dir "$RUNNER_TEMP/bs-install"
           test -f "$RUNNER_TEMP/bs-install/.cursor/skills/blender-director/SKILL.md"

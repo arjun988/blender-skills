@@ -59,7 +59,8 @@ function parseArgs(argv) {
       return value
     }
 
-    if (arg === '-h' || arg === '--help') opts.help = true
+    if (arg === '--') continue // npx passes the separator through
+    else if (arg === '-h' || arg === '--help') opts.help = true
     else if (arg === '--list') opts.list = true
     else if (arg === '--dry-run') opts.dryRun = true
     else if (arg === '--global') opts.global = true
