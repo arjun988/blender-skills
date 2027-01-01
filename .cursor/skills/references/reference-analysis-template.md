@@ -1,11 +1,11 @@
 # Reference Analysis Template
 
-Copy and fill this **before any Blender MCP operations** when a reference image is provided.
+Fill the relevant sections on adopting a visual target, before the next Blender action. Mark unrelated fields N/A. For work in progress, assess the current scene against the new target.
 
 ```markdown
 ## Reference Analysis: [Asset Name]
 
-**Reference:** [attached image / URL / description]
+**Sources:** [file or URL → targeted features → planned comparison view, one per source]
 **Existing file:** [path or "new scene"]
 **Target:** [game hero / cinematic / portfolio]
 **Match goal:** [similar / close match / specific features only]
@@ -23,7 +23,7 @@ Copy and fill this **before any Blender MCP operations** when a reference image 
 - **Proportion notes:** [nose %, mid %, engine % of total length]
 - **Shape language:** [blocky modular / curved / tapered / asymmetric]
 
-### 3. Camera (match first)
+### 3. Camera (when matching framing)
 - **Angle:** [3/4 starboard / side / low hero / top-down]
 - **Lens feel:** [~24mm wide / ~35mm / ~50mm portrait]
 - **Subject fill:** [% of frame width/height]
@@ -72,7 +72,7 @@ Copy and fill this **before any Blender MCP operations** when a reference image 
 
 ### 10. MCP Phase Plan
 1. Audit scene + baseline screenshot
-2. Camera match
+2. Match framing if requested or select feature views
 3. Geometry tier 1→2→3
 4. Materials from palette
 5. Lighting + world
@@ -84,6 +84,6 @@ Copy and fill this **before any Blender MCP operations** when a reference image 
 ## Usage Rules
 
 - **Do not skip** — even if the user says "just fix it quickly"
-- **Palette hex values** are required — do not use generic grey without sampling reference
+- Sample palette hex values when matching colors
 - **Gap table** is required when editing an existing file
 - Keep analysis concise; execution matters more than long prose

@@ -32,7 +32,7 @@ When Blender MCP is available, **execute operations through MCP** instead of des
 ```
 1. List available MCP tools for Blender server
 2. Read schema for each tool before calling
-3. If reference image attached → reference-analysis-template.md BEFORE step 4
+3. On adopting a visual target, including during research, write reference-analysis-template.md before the next Blender action
 4. Plan operation sequence (non-destructive first)
 5. Execute step-by-step with validation between steps
 6. Capture previews after camera, materials, and lighting passes (see mcp-tools.md)
@@ -41,14 +41,14 @@ When Blender MCP is available, **execute operations through MCP** instead of des
 
 ## Reference Image MCP Loop
 
-When matching a photo:
+For each adopted visual target, use the relevant steps below.
 
 | Step | MCP Tool |
 |------|----------|
 | Baseline | Viewport screenshot before changes (see `mcp-tools.md`) |
 | Audit scene | `execute_blender_code` (bounds, materials, collections) |
 | Camera / geometry / materials / lights | `execute_blender_code` |
-| Compare pass | Verified hero camera preview or render still via bpy |
+| Compare pass | Verified preview or still for each comparison view |
 | Save | `execute_blender_code` → `bpy.ops.wm.save_mainfile` |
 
 See `reference-image-match.md` for full workflow and anti-patterns.

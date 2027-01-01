@@ -1,17 +1,17 @@
 # Reference Image Match Workflow
 
-**Mandatory when the user attaches a photo, concept art, or render and asks to match, recreate, or build "like this."**
+**Start when the user or agent adopts a visual target**, including one found after modeling begins. Keep the user’s choices. Dimensions or inspiration alone do not trigger matching.
 
-Goal: produce a Blender result that is **visually similar** to the reference — silhouette, proportions, materials, lighting, camera, and mood. "Exact" pixel match is not realistic; **iterative visual convergence** is.
+For a full image match, reproduce the framing and appearance. For selected features, map each source to the features it guides and choose views that show them. For example, compare the front of a camera with one photo and its rear controls with another. Match camera and lighting only when part of the goal. Apply only the relevant phases and checks below.
 
 ## Golden Rules
 
-1. **Analyze the reference BEFORE any Blender operations** — output a Reference Analysis (see template below).
+1. **Write the analysis before the next Blender action.** For late adoption, compare the existing model with the target before continuing.
 2. **Never skip the screenshot comparison loop** — render/viewport capture after every major phase.
 3. **Execute via Blender MCP** — do not narrate UI steps when MCP is connected.
 4. **Upgrade in place** when a `.blend` already exists — do not rebuild from scratch unless asked.
 5. **Separate emissive lights from hull materials** — never keyframe shared structural materials (causes blown-out white hull).
-6. **Match camera early** — wrong framing makes every other pass look wrong.
+6. **Choose comparison views early.** Match framing only for a camera target.
 7. **Depth before micro-detail** — panel breaks, recesses, ribs, and silhouette tiers before tiny greebles.
 
 ## Workflow Overview
@@ -19,7 +19,7 @@ Goal: produce a Blender result that is **visually similar** to the reference —
 ```
 REFERENCE ANALYSIS (written brief)
         ↓
-CAMERA + FRAMING MATCH
+COMPARISON VIEWS OR FRAMING MATCH
         ↓
 SILHOUETTE + PROPORTION BLOCKOUT
         ↓
@@ -40,7 +40,7 @@ VALIDATION (visual-match-checklist.md)
 
 ## Phase 0 — Reference Analysis (Required)
 
-Before MCP execution, document:
+On adoption, document applicable details.
 
 | Category | Extract from image |
 |----------|-------------------|
@@ -58,7 +58,7 @@ Output format: use `reference-analysis-template.md`.
 
 ## Phase 1 — Camera Match
 
-Match the reference framing before detailing geometry.
+For a framing target, match the reference before detailing geometry. Otherwise use views that expose each target feature.
 
 ```
 CAM_[Asset]_Hero  +  EMPTY_CamTarget_[Subject]
@@ -80,7 +80,7 @@ Build in three tiers so the asset stops looking "boxy" early:
 ### Tier 1 — Silhouette (blockout)
 - Primary masses only; correct proportions vs reference
 - Forward axis and scale locked (1 unit = 1 meter)
-- Screenshot: silhouette overlay check at reference camera angle
+- Check the silhouette in the chosen comparison view
 
 ### Tier 2 — Panel breaks (depth)
 - Horizontal ribs, vertical stiffeners, belt lines, keel strips
@@ -143,16 +143,16 @@ Activate **rendering** skill for pass output and final stills.
 After each phase, capture and compare:
 
 ```
-1. Capture a verified hero camera preview or render a still from that camera
+1. Keep the verified preview or still before each correction. Reuse existing captures.
 2. List GAPS vs reference (max 5 prioritized items)
 3. Fix gaps via MCP
-4. Re-screenshot
+4. Save the corrected view at the same angle and scale under a new name
 5. Repeat until PASS or 3 iterations
 ```
 
 ### Gap categories (prioritize top-down)
 
-1. Camera / framing wrong
+1. Required camera / framing wrong
 2. Silhouette / proportions wrong
 3. Too flat / boxy (missing tier-2 breaks)
 4. Materials too uniform / wrong value range
@@ -179,10 +179,10 @@ blender-director
 
 ## MCP Execution Checklist
 
+- [ ] Reference analysis written on adoption before the next Blender action
 - [ ] `get_scene_info` or audit script — bounds, collections, materials
 - [ ] Baseline viewport preview before changes
-- [ ] Reference analysis written
-- [ ] Camera + target empty positioned
+- [ ] Comparison views selected and required framing matched
 - [ ] Geometry tiers 1→2→3
 - [ ] Materials from extracted palette
 - [ ] Lights + world
@@ -215,8 +215,8 @@ blender-director
 
 Include in completion message:
 
-- Reference analysis summary (palette + camera + lighting)
-- Before/after screenshot description
+- Reference analysis summary for the targeted features
+- Scored `visual-match-checklist.md` report with linked comparisons and before/after views for each correction
 - Remaining gaps (if any) with honest assessment
 - File path saved
 - Active skills used

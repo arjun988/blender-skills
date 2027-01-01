@@ -44,8 +44,8 @@ Collision Planning (if game asset)
 
 ### Reference Collection
 - Gather orthographic views, real-world dimensions, style references
-- **If user attached a photo/concept:** run `reference-image-match.md` — write Reference Analysis (`reference-analysis-template.md`) before modeling
-- Extract color palette (5–8 hex), camera angle, key light direction, hero features
+- When you or the user adopt an image for visual matching, follow `reference-image-match.md` and write `reference-analysis-template.md` before the next Blender action. Revisit this step on adoption during production. Exclude scale-only and inspiration-only sources.
+- Extract relevant features, such as palette, camera angle or key light direction
 - Identify modular pieces, hero vs background detail levels
 - Note manufacturing/construction logic for hard surface
 
@@ -71,7 +71,7 @@ Collision Planning (if game asset)
 
 ### Silhouette Review
 - Rotate camera at 45° increments
-- **Match hero camera to reference** if image was provided (`CAM_*` + target empty)
+- **Match hero camera** only for a framing target (`CAM_*` + target empty)
 - Check readability at gameplay/camera distance
 - Fix silhouette before adding micro-detail
 - **Tier 2 panel breaks** (ribs, belts, recesses) before tier 3 greebles
@@ -111,8 +111,8 @@ Collision Planning (if game asset)
 
 ### Look Dev & Reference Compare
 - Lighting pass before declaring materials done
-- Compare hero camera preview or still render vs reference (see `mcp-tools.md`)
-- Run `visual-match-checklist.md` when reference was provided
+- Compare each source with its corresponding verified preview or still (see `mcp-tools.md`)
+- Run `visual-match-checklist.md` for adopted visual targets
 
 ### Optimization
 - Run asset-optimization validation
@@ -134,7 +134,7 @@ Collision Planning (if game asset)
 
 ### Validation
 - Run full checklist in `validation-checklist.md`
-- **If reference image was used:** run `visual-match-checklist.md`
+- For visual targets include the `visual-match-checklist.md` report with ratings, source identifiers and saved comparison views in delivery
 - Capture viewport renders from multiple angles
 - Confirm game-ready status before delivery
 
@@ -148,4 +148,4 @@ Collision Planning (if game asset)
 | Creature | Anatomy → Sculpt → Retopo → Rig | creature-artist, sculpting, retopology |
 | Procedural kit | Node design → Variation → Optimization | geometry-nodes, procedural-modeling |
 | Cinematic set | Composition → Lighting → Rendering | lighting, rendering, realistic-style |
-| **Reference image match** | Analysis → Camera → Tiers → Materials → Lighting → Compare | reference-image-match, blender-director, rendering |
+| **Reference image match** | Analysis → Views → Tiers → Materials → Lighting → Compare | reference-image-match, blender-director, rendering |

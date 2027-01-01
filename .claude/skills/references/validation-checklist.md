@@ -69,10 +69,10 @@ Run before marking any asset complete. Query scene via Blender MCP when availabl
 
 ## Visual Match (Reference Image Tasks)
 
-When user provided a reference photo/concept, also run `visual-match-checklist.md`.
+For visual targets adopted by the user or agent, run `visual-match-checklist.md` and include the scored report and linked views. Check only applicable items below.
 
-- [ ] Reference analysis documented before execution
-- [ ] Hero camera angle matches reference (Match or Close)
+- [ ] Reference analysis documented on adoption before the next Blender action
+- [ ] Hero camera angle matches when framing is targeted (Match or Close)
 - [ ] Silhouette and proportions Match or Close
 - [ ] Panel depth / not boxy (tier-2 breaks present)
 - [ ] Palette matches reference value range
