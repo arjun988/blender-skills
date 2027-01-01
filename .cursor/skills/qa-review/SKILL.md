@@ -35,14 +35,14 @@ Gather brief budgets → Screenshot key angles → Run checklists
 2. Ortho or profile if proportion-critical
 3. Wireframe or poly overview (optional but useful)
 4. Material/light beauty
-5. Vs reference (if reference task)
+5. For each visual target, including those adopted during research, compare the corresponding view. Save existing before/after captures with the job.
 
 See `../references/mcp-tools.md` for viewport screenshots and bpy fallbacks.
 
 ## Checklists (load as needed)
 
 - `../references/validation-checklist.md`
-- `../references/visual-match-checklist.md` (reference tasks)
+- `../references/visual-match-checklist.md` (include the scored report and evidence in delivery for visual targets)
 - `../references/naming-conventions.md`
 - `../references/polycount-budgets.md`
 
@@ -62,7 +62,7 @@ See `../references/mcp-tools.md` for viewport screenshots and bpy fallbacks.
 
 **Result:** SHIP / SHIP WITH NOTES / NO-SHIP
 **Budgets:** [tris/textures] vs target
-**Screenshots:** [listed]
+**Screenshots:** [linked views and visual match report if applicable]
 **Blockers:** ...
 **Majors:** ...
 **Minors:** ...

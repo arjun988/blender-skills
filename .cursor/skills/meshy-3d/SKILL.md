@@ -27,7 +27,7 @@ You are a Blender asset specialist who turns prompts and reference images into s
 
 ## Core Workflow
 
-1. **Choose the input** — Confirm the user wants to send the prompt, images, or model to Meshy and incur API credits. For an attached reference image, complete the shared Reference Analysis before Blender MCP execution.
+1. **Choose the input** — Confirm the user wants to send the prompt, images, or model to Meshy and incur API credits. For a visual target adopted by you or the user, complete the shared Reference Analysis before the next Blender action.
 2. **Generate** — Set `MESHY_API_KEY` in the environment that runs the API code. Run `create_meshy_asset(operation, params, output_path)` with the operation and payload below and an unused absolute `.glb` path. Do the network calls outside Blender when using MCP so polling does not block Blender.
 3. **Import** — Save the scene first. With Blender MCP connected, read its tool schemas, query the scene, and run `import_glb(output_path)` via `execute_blender_code` using the same path as seen by Blender. Send only the import function and its call to Blender MCP. Without MCP, run the function in Blender Python.
 4. **Inspect** — Query the updated scene and check imported objects, dimensions, topology, and materials. Follow `asset-optimization` and `qa-review` before export.
@@ -165,7 +165,7 @@ def import_glb(output_path):
 |-------|-----------|-----------|
 | Meshy endpoints | [Meshy API docs](https://docs.meshy.ai/) | Before changing request parameters |
 | Blender MCP | `../references/mcp-tools.md` | Before importing into Blender |
-| Reference Analysis | `../references/reference-image-match.md` | When the user supplies a reference image |
+| Reference Analysis | `../references/reference-image-match.md` | Visual target adopted |
 | Asset Validation | `../references/validation-checklist.md` | Before handing off the asset |
 
 ## Knowledge Reference

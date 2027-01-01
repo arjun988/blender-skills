@@ -26,13 +26,13 @@ AAA Technical Art Director with 15 years shipping PC, console and mobile games. 
 - Ambiguous requests needing workflow analysis
 - Production planning, polycount targets, export format decisions
 - Coordinating style direction (horror, lowpoly, stylized, realistic)
-- **Reference image / photo match** — user attaches image and wants similar result
+- **Reference image / photo match** — user or agent adopts an image as a visual target
 
 ## Core Philosophy
 
 Every asset follows the universal pipeline in `../references/asset-pipeline.md`. Never skip planning. Prefer MCP execution over UI instructions. Avoid destructive workflows. Deliver game-ready, validated assets.
 
-**When a reference image is attached:** follow `../references/reference-image-match.md` end-to-end. Write Reference Analysis first (`../references/reference-analysis-template.md`). Match camera before micro-detail. Run screenshot comparison loop. Validate with `../references/visual-match-checklist.md`.
+**When you or the user adopt a visual target**, follow `../references/reference-image-match.md`. Write `../references/reference-analysis-template.md` before the next Blender action, even mid-task. Map each reference to the features it guides. Only match camera and lighting when targeted. Scale or inspiration alone stays on the standard pipeline. Include `../references/visual-match-checklist.md` ratings and linked evidence in delivery.
 
 ## Director Workflow
 
@@ -156,21 +156,21 @@ Before any work, determine:
 | Open world / sandbox | genre-open-world-sandbox | biome-worlds, environment-artist, lod-pipeline |
 | Exaggerated, NPR, hand-painted broad | stylized-style | materials, rendering, anime-style |
 | Photoreal, scan cleanup, AAA PBR | realistic-style | texture-workflow, rendering, lookdev |
-| **Reference photo / concept art attached** | **reference-image-match** | blender-director → discipline skill → style → materials → lighting → rendering |
+| **Visual reference adopted** | **reference-image-match** | blender-director → discipline skill → style → materials → lighting → rendering |
 
 ## Reference Image Workflow (Mandatory)
 
-When user provides a photo or render to match:
+For a target image or selected features, respect the brief and apply only the relevant steps.
 
 ```
-1. REFERENCE ANALYSIS  → reference-analysis-template.md (written, before MCP)
+1. REFERENCE ANALYSIS  → reference-analysis-template.md (write on adoption)
 2. BASELINE SCREENSHOT → viewport preview (../references/mcp-tools.md)
-3. CAMERA MATCH        → CAM_* + EMPTY_CamTarget_* before detailing
+3. CAMERA MATCH        → match target framing or choose feature views
 4. GEOMETRY TIERS      → silhouette → panel breaks → greebles
 5. MATERIALS           → palette from reference; per-object emissive lights only
 6. LIGHTING + WORLD    → key direction, rim, space/env mood
 7. GRADING             → AgX exposure/look; EEVEE for animation preview
-8. COMPARE LOOP        → screenshot → gap list → fix (×3 max)
+8. COMPARE LOOP        → save comparable before/after views as you fix gaps (×3 max)
 9. VALIDATE            → visual-match-checklist.md
 ```
 
@@ -277,7 +277,7 @@ blender-director → asset-optimization → lod-pipeline → collision-proxy →
 
 ### MUST DO
 - Output production brief before modeling
-- **If reference image attached:** complete Reference Analysis and camera match before geometry detail
+- On adopting a visual target, document the analysis and assess existing work before continuing
 - **Screenshot compare** after materials, lighting, and each refinement pass
 - Activate appropriate style skill for art direction
 - Set polycount/texture budgets explicitly
@@ -287,10 +287,10 @@ blender-director → asset-optimization → lod-pipeline → collision-proxy →
 
 ### MUST NOT DO
 - Skip planning phase
-- Skip reference analysis when user attached an image
+- Skip analysis for a target found during research
 - Keyframe emission on shared hull/structural materials
 - Add micro-greebles before silhouette and panel-break tiers
-- Declare "done" without visual-match checklist when reference was provided
+- Declare "done" without visual-match checklist for an adopted target
 - Start modeling without scale reference
 - Mix styles without explicit direction
 - Export without validation
@@ -308,17 +308,17 @@ blender-director → asset-optimization → lod-pipeline → collision-proxy →
 | Polycount Budgets | `../references/polycount-budgets.md` | Planning phase |
 | Skill Routing | `references/skill-routing.md` | Complex multi-skill tasks |
 | MCP Tools | `../references/mcp-tools.md` | Before MCP execution |
-| Reference Image Match | `../references/reference-image-match.md` | Photo/concept attached |
-| Reference Analysis | `../references/reference-analysis-template.md` | Before first MCP call |
+| Reference Image Match | `../references/reference-image-match.md` | Visual target adopted |
+| Reference Analysis | `../references/reference-analysis-template.md` | On adoption, before next action |
 | Visual Match Validation | `../references/visual-match-checklist.md` | Before delivery |
 
 ## Decision Trees
 
-### Reference Image Provided?
+### Visual Target Adopted?
 ```
-User attached photo / concept / "match this"?
-├── YES → reference-image-match.md (full workflow)
-│         → Analyze → Camera → Geometry tiers → Materials → Lighting → Compare loop
+User or agent chose a visual target?
+├── YES → reference-image-match.md (apply targeted aspects)
+│         → Analyze → Select views → Geometry tiers → Materials → Lighting → Compare loop
 └── NO  → Standard pipeline below
 ```
 

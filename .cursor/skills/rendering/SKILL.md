@@ -106,7 +106,7 @@ Exposure: Adjust in compositor, not by blowing lights
 
 ## Reference Image Validation
 
-When matching a photo/concept (`../references/reference-image-match.md`):
+Follow `../references/reference-image-match.md` for adopted visual targets. For feature matches, choose views that reveal the features. Apply the settings below only where targeted.
 
 | Setting | Reference match |
 |---------|-----------------|
@@ -131,7 +131,7 @@ Run `../references/visual-match-checklist.md` before delivery.
 
 ### MUST DO
 - Match render engine to project style
-- **Screenshot or render compare** when reference image was provided
+- **Screenshot or render compare** for adopted visual targets
 - Use denoising for Cycles production renders
 - Setup color management before final render
 - Render validation turntable for hero assets
@@ -150,5 +150,5 @@ Run `../references/visual-match-checklist.md` before delivery.
 |-------|-----------|-----------|
 | Pass compositing | `references/render-passes.md` | Multi-pass output |
 | NPR/stylized render | `references/npr-rendering.md` | Stylized-style projects |
-| Reference image match | `../references/reference-image-match.md` | Photo/concept attached |
+| Reference image match | `../references/reference-image-match.md` | Visual target adopted |
 | Visual match validation | `../references/visual-match-checklist.md` | Before delivery |

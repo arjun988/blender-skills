@@ -1,6 +1,6 @@
 # Visual Match Checklist
 
-Run after geometry, materials, lighting, and grading when a **reference image** was provided. See `mcp-tools.md` for viewport screenshots and bpy fallbacks.
+Run after geometry, materials, lighting, and grading for **visual targets** adopted by the user or agent. See `mcp-tools.md` for viewport screenshots and bpy fallbacks.
 
 **Pass threshold** — Rate the six fixed categories in the report. Count Match and Close toward a minimum of 80% of applicable categories, rounded up. For six applicable categories, five pass and four fail. Record custom features separately.
 
@@ -11,7 +11,7 @@ Run after geometry, materials, lighting, and grading when a **reference image** 
 
 ## Comparison Method
 
-1. Place the reference image beside the verified hero camera preview or a still rendered from that camera.
+1. Compare each source beside the corresponding verified camera preview or still. For feature targets, use views that show those features. Only assess source framing and lighting when targeted.
 2. Rate each applicable category with evidence: **Match** / **Close** / **Miss**
 3. For each **Miss**, add one actionable fix to the gap list.
 4. Re-run after fixes (max 3 iterations).
@@ -81,7 +81,7 @@ Run after geometry, materials, lighting, and grading when a **reference image** 
 ```markdown
 ## Visual Match Report: [Asset Name]
 
-**Reference:** [description]
+**Reference:** [target image or selected features across sources]
 **File:** [path]
 **Iteration:** [1/2/3]
 **Overall:** PASS / PARTIAL / FAIL / UNSCORED
@@ -103,10 +103,12 @@ Run after geometry, materials, lighting, and grading when a **reference image** 
 2. 
 3. 
 
-### Screenshots
-- Hero camera render captured: yes/no
-- Compared to reference: yes/no
+### Comparison evidence
+- [Source link or private identifier] → [target feature] → [linked final view] → [finding]
+- For each correction, record [gap] → [linked before] → [change] → [linked after] → [remaining limitation or none]
 ```
+
+Include the report in delivery. Reuse existing captures and link them relative to the report. If downsampling hides a detail, link a 1:1 crop from the original. If a view is unavailable, say so. Never infer a correction from missing images or redistribute private references.
 
 ## Auto-Fail Conditions
 
